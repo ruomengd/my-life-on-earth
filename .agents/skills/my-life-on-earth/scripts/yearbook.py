@@ -112,6 +112,19 @@ def check_date(s,year):
     require(day.year==year and s==day.isoformat(),'Invalid chat date')
     return day
 
+def request(args):
+    from moments import prompt
+    from receive import receive
+    d=run_dir(args.run)
+    year=int((d/'year').read_text())
+    dates={x['date'] for x in json.loads((d/'pages.json').read_text())}
+    path=d/'prompt.txt'
+    require(not path.exists() and not (d/'response.txt').exists(),'Request already prepared. Never send twice.')
+    write(path,prompt(year,dates,args.name))
+    print(path,flush=True)
+    receive(d/'response.txt')
+    require((d/'response.txt').exists(),'Import timed out. Save the existing reply to response.txt without resending.')
+
 def finish(args):
     d=run_dir(args.run)
     year=int((d/'year').read_text())
@@ -136,11 +149,20 @@ def finish(args):
             bilingual([story['zh'],story['en']])
             require(story['chat'] in links['days'] and story['photo'] in dates and story['chat']<=story['photo'],'Unverified story dates')
     letter=(d/'letter.txt').read_text().strip() if (d/'letter.txt').exists() else ''
+    entries={}
+    if (d/'response.txt').exists():
+        from moments import parse,attach
+        entries,annual=parse((d/'response.txt').read_text(),dates,year)
+        letter=letter or annual
+        print('reflections',len(entries),'of',len(dates),'missing',sorted(dates-set(entries)))
     require(len(letter.encode())<=250000,'Letter too long')
     if args.name and letter:require(args.name in letter,'Check preferred spelling')
     markers={'/*CHAT_STATS*/null':links,'/*PAGE_NOTES*/{}':notes,'/*LOCAL_LETTER*/""':letter}
     for token in markers:require(text.count(token)==1,'Expected fresh app template')
     text=re.sub('|'.join(map(re.escape,markers)),lambda m:encode(markers[m.group()]),text)
+    from moments import distance_labels
+    text=distance_labels(text)
+    if entries:text=attach(text,entries)
     out=d/f'Private-{year}-{uuid.uuid4().hex[:8]}.html'
     write(out,text)
     print(out)
@@ -151,6 +173,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     modes=cli.add_subparsers(required=True)
     first=modes.add_parser('start');first.add_argument('year',type=int);first.add_argument('--demo',action='store_true');first.set_defaults(action=start)
+    ask=modes.add_parser('request');ask.add_argument('run');ask.add_argument('--name');ask.set_defaults(action=request)
     end=modes.add_parser('finish');end.add_argument('run');end.add_argument('--name');end.add_argument('--chats',type=Path);end.set_defaults(action=finish)
     args=cli.parse_args()
     args.action(args)

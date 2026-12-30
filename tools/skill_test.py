@@ -32,3 +32,16 @@ with tempfile.TemporaryDirectory() as tmp:
     assert.deepEqual([data.streak,data.frames,data.shared.length,data.months[0].cities.size],[2,2,1,2])
     """,str(file)],check=True)
     print('Packaged demo, isolated chat count, letter, notes, permissions and timeline passed')
+    sys.path.insert(0,str(script.parent))
+    from moments import prompt,parse
+    dates={'2024-01-01','2024-01-02'}
+    assert prompt(2024,dates,None).count('01-01')==1
+    raw='01-01|W|示例|Example </script>\n01-01|D|重复|Duplicate\n01-03|D|错误|Wrong'
+    assert list(parse(raw,dates,2024)[0])==['2024-01-01']
+    (d/'letter.txt').unlink()
+    (d/'response.txt').write_text(raw+'\n01-02|M|例子|Sample\n===LETTER===\nTest letter')
+    log=run('finish',tag)
+    assert 'reflections 2 of 2' in log
+    replay=P(log.splitlines()[1]).read_text()
+    assert 'Test letter' in replay and 'Example </script>' not in replay
+    assert 'function bestWeek' in replay and 'const moments=' in replay

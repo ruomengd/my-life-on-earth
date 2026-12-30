@@ -4,26 +4,43 @@ A personal photo yearbook on a watercolor globe. Choose a year, then follow two 
 
 **[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/d68b3a466b58217d6b82c97685b3e6160df98988/downloads/My-Life-on-Earth-Mac.zip)** · v1.3.0 · macOS 15+ · Apple silicon & Intel
 
+**[完整仓库 v1.4.0 · Skill + MP4](https://github.com/ruomengd/my-life-on-earth/archive/refs/tags/v1.4.0.zip)** · 需要一次生成每日旁白、年末信和视频时，请下载完整仓库。独立 Mac 应用仍为 v1.3.0。
+
 ## 用自己的 Agent 生成 · Run with your agent
 
 [下载完整仓库 ZIP · Download repository](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip) · [Skill](.agents/skills/my-life-on-earth/SKILL.md) · [生成规范 · Workflow](YEARBOOK.md)
 
 在 Mac 上解压完整仓库，或运行 `git clone https://github.com/ruomengd/my-life-on-earth.git`。用本地 Codex 打开仓库根目录，新建对话，发送下面一句话。仓库自带 Skill 和预编译应用，无需全局安装 Skill。单独的 Mac 应用 ZIP 不含 Skill。
 
-> $my-life-on-earth 帮我生成 2026 年私人回放。允许读取我的 Apple 照片和当前登录的 ChatGPT 里与这一年有关的对话，并在该账号发一次年末信提问。生成中英文手记、照片与对话统计和一封信。只保存在本机，不要发布。
+> $my-life-on-earth 帮我生成 2026 年私人回放。允许读取我的 Apple 照片和当前登录的 ChatGPT 里与这一年有关的对话，只发送一次提问，附上去重后的照片日期，让 ChatGPT 结合历史对话和记忆一次写完每天的双语旁白和年末信。生成中英文手记、照片与对话统计和一封信。只保存在本机，不要发布。
 
 换成年份和自己的称呼即可。首次使用请本人处理 macOS 照片权限和必要的网页登录。无需提供密码或 Cookie。多人共用浏览器时请指定账号。只想看照片可以直接说「只用照片」。如果看不到 Skill，要求 Agent 先读 `.agents/skills/my-life-on-earth/SKILL.md` 再按上述范围执行。需要让 Agent 有权在这台 Mac 上执行命令，处理本地文件，使用 Python 3.9+。若选择在线对话，还需浏览器操作能力。应用未经 Apple 公证，遇到拦截时可按下方步骤从源码构建。
 
 Open the full checkout in a local Mac agent. In Codex, start a new chat in the repository and invoke the [repository skill](https://learn.chatgpt.com/docs/build-skills). Other agents can read the linked SKILL.md and follow the same steps. Requires macOS 15+, Python 3.9+ and local command execution. Browser control is needed for signed-in chat history. You handle system permission prompts and sign-in.
 
-> $my-life-on-earth Make my private 2026 yearbook. Use Apple Photos and relevant chats in my current ChatGPT account. Send one prompt there for my year-end letter. Include bilingual notes, photo and chat insights, and one letter. Keep everything local and do not publish.
+> $my-life-on-earth Make my private 2026 yearbook. Use Apple Photos and relevant chats in my current ChatGPT account. Send one prompt with the unique photo dates for daily bilingual memories and my year-end letter together. Include bilingual notes, photo and chat insights, and one letter. Keep everything local and do not publish.
 
-The agent may process selected text through its model. The letter prompt goes to the chosen ChatGPT account. Use Photos alone if you prefer to avoid online processing. Never give the agent passwords, cookies or tokens. Each run creates a new folder under `~/Library/Application Support/My Life on Earth/Runs/`. The final private HTML embeds personal data. Hiding a panel does not redact the file.
+The agent may process selected text through its model. The prompt includes photo dates and an optional name. The agent imports the response locally. Missing days are reported without another prompt. Chat counts require independently dated data. Use Photos alone if you prefer to avoid online processing. Never give the agent passwords, cookies or tokens. Each run creates a new folder under `~/Library/Application Support/My Life on Earth/Runs/`. The final private HTML embeds personal data. Hiding a panel does not redact the file.
+
+## 竖屏视频 · Local MP4
+
+给 Agent 的追加指令可以写「再导出竖屏 MP4，包含私人手记和对话旁白，只保存到本机」。只需要照片时，省略私人内容。脚本在本地生成中文 720 × 1280 照片翻页视频，配有地球定位、插画和音乐。每组停留五秒，片头和片尾共九秒。年末信单独保留。照片本身、日期和地点也可能涉及隐私，分享前请检查。
+
+To export a portrait film from a finished Skill replay, run the following from the repository root with Python 3.10+ on macOS. Replace the two paths with local paths outside the checkout. Choose a new output filename.
+
+```sh
+ENV_DIR="$(mktemp -d)/movie"
+python3 -m venv "$ENV_DIR"
+"$ENV_DIR/bin/python" -m pip install pillow numpy imageio-ffmpeg babel
+"$ENV_DIR/bin/python" tools/movie.py "/path/to/Private-YEAR-ID.html" "/path/to/year.mp4"
+```
+
+Append `--private` to include the scene notes and ChatGPT memories in the pixels. They cannot be hidden afterwards. Optionally pass `--font "/path/to/Chinese.ttf"`. The movie uses Chinese captions. The interactive HTML retains both languages and the separate year-end letter.
 
 ### 统计页 · Interactive yearbook
 
 - **日历 · Days** — 点月份查看入选照片数和所在城市。可回到入选最多的一天、最长连续拍照记录。Counts use selected photos for streaks, weekday patterns and monthly highlights.
-- **足迹 · Places** — 同日多城、反复往来的城市组合、重访与常拍城市。Repeated pairs are consecutive selected cities in either direction. They do not imply direct flights.
+- **足迹 · Places** — 同日多城、反复往来的城市组合、重访与常拍城市。相邻两站最远只比较连续站点。七天内累计最远按出发站最后一张到抵达站第一张的日期累计各段球面距离，跨多段时显示。Repeated pairs are consecutive selected cities in either direction. They do not imply direct flights.
 - **镜头 · Scenes** — 以照片组为单位统计美食、夜景、风景等场景。Each group gets one scene label.
 - **对话 · Chats** — 只对有数据的私人回放显示。网页检索是抽样，不能当作全部历史。可选提供本机 ChatGPT 导出 ZIP，按 Mac 本地日期统计当前对话分支的用户发言数、聊天日、重合日和特别日子。照片按拍摄地日期，跨时区时可能差一天。Matched dates show overlap, not proof of what a chat was about. A supplied export gives counts for that file. Browser samples are labeled separately. Hiding notes also hides this panel.
 

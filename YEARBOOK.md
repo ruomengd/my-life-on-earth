@@ -12,7 +12,11 @@ Use this as the runbook for a browser-capable assistant. The Mac app can run ind
 
 Prefer the user's own words over assistant suggestions. Match date and context first. If an exact day is absent, look up to seven days either side and mark the line as a nearby thought. A monthly theme may be labeled as such. Avoid implying that the conversation happened at that location. Use a different detail on each page when available. Fall back to an observation about the photo. Never invent dialogue, emotions, accomplishments or visits. Write briefly, warmly and with gentle humor. Avoid grand lessons, generic inspiration and captions under every photo. Keep translations natural.
 
-## 3 · One optional private letter
+## 3 · Combined memories and letter
+
+For the full Skill run, use the single request in SKILL.md after dates are locked. Keep recollections separate from scene notes and from verified message statistics. Preserve specific details and distinguish inferred feelings from quotations. Do not send a second letter request.
+
+### Letter only
 
 Only run this step for an authorized account and year. If the user has opted into an annual letter, use the same procedure each year without repeating editorial questions.
 
@@ -26,7 +30,7 @@ Only run this step for an authorized account and year. If the user has opted int
 
 ## 4 · End and share
 
-Count distinct cities, regions and dates. Show the busiest month, return visits, longest hop and food scenes. Label distances as estimates. Keep the letter out of the poster and travel video, including when export of notes is enabled. Opening the export panel defaults to notes off. Verify both languages, note visibility, separate letter export and a clean package using synthetic input only.
+Count distinct cities, regions and dates. In Skill output distinguish the longest consecutive hop from the largest sum across seven consecutive calendar dates. Use the last photo date at departure and first at arrival. Do not infer flights. Show the busiest month, return visits and food scenes. Label distances as estimates. Keep the letter out of the poster and travel video, including when export of notes is enabled. Opening the export panel defaults to notes off. Verify both languages, note visibility, separate letter export and a clean package using synthetic input only.
 
 ## 中文执行要点
 
