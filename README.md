@@ -18,6 +18,16 @@ Unzip the project on a Mac running macOS 15 or later. Open the folder in your ag
 
 Change the year or choose another assistant that can consult its chat history. For a photo-only replay with annual stats, tell your agent to skip chats and the letter.
 
+**Start from Terminal with Codex CLI**　With Git and Codex CLI installed on your Mac, paste this block in the folder where you want the project. Change 2026 to your year first.
+
+```sh
+git clone https://github.com/ruomengd/my-life-on-earth.git &&
+cd my-life-on-earth &&
+codex '$my-life-on-earth Make my 2026 yearbook from Apple Photos. Send the selected dates once to my signed-in ChatGPT account for memories and a year-end letter based on past chats. Write a note for each photo group. Save an interactive replay with annual stats and a landscape video with private notes locally. Do not publish anything.'
+```
+
+Already have the project? Run just the last line from its root. Follow the permission and sign-in prompts. Memories and the letter require browser control and authorized chat access. Without them, the agent can still make the photo replay.
+
 ## Two ways to remember a day
 
 Your camera caught the ocean. Your chat history remembers you asking, “Is an exclamation point too much for this email?” Both can turn up on the same page.
