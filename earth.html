@@ -111,6 +111,11 @@ aside>br{display:none}
 #verse:not(:empty){z-index:6;overflow-wrap:anywhere;pointer-events:auto;max-height:30vh;overflow:auto;white-space:pre-line}
 @media(min-width:721px){body.travelling section{bottom:19%;z-index:4}#verse:not(:empty){font-size:clamp(16px,min(1.65vw,3vh),26px);padding:15px 17px;margin:19px 0 12px}}
 @media(max-width:720px){#verse:not(:empty){max-height:15vh;font-size:clamp(14px,2vh,17px);line-height:1.28;top:52%;z-index:6}}
+#letterBox{width:min(720px,94vw);max-height:88dvh;border:none;border-radius:14px;background:#fff5df;color:#254860;padding:clamp(15px,4vw,50px);overflow:auto}
+#letterBox::backdrop{background:#132f48c9}
+#letterBox article{font:19px/1.85 Georgia,"Songti SC",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#letterBox button,#letterBox a{background:#31546c;color:white;border-radius:15px;font:14px system-ui;padding:8px 13px;margin:3px}
+#letterBox p{color:#945132}
 </style>
 <!-- LICENSE_TEXT
 Coastlines: Natural Earth, 1:50m land. -->
@@ -245,13 +250,14 @@ function showYear(){
  });
  add(card,'button',zh?'保存与分享':'Save & share').onclick=openShare;add(card,'br','');
  const {spread,meals,nights,combo}=facts;
- const peak=Math.max(...spread),peakMonth=spread.indexOf(peak);
+ const peak=Math.max(...spread);
  const monthName=m=>zh?(m+1)+'月':new Date(2024,m,1).toLocaleString('en',{month:'long'});
  function slip(head,body){
   const el=add(card,'article','');add(el,'b',head);add(el,'span',body)
  }
  if(peak){
-  slip(zh?'✦ 最忙的行李箱':'✦ Busiest suitcase',zh?monthName(peakMonth)+'的照片里有 '+peak+' 座城市。':monthName(peakMonth)+' had '+peak+(peak===1?' city':' cities')+' in the album.');
+  const tops=spread.flatMap((v,i)=>v===peak?[monthName(i)]:[]);
+  slip(zh?'✦ 最忙的行李箱':'✦ Busiest suitcase',zh?tops.join('、')+(tops.length>1?'，每月':'')+'拍到了 '+peak+' 座城市。':tops.join(', ')+' · '+peak+(peak===1?' city':' cities')+(tops.length>1?' each.':'.'));
   const plot=add(card,'ol','');plot.className='months';
   spread.forEach((n,m)=>{
    const bin=add(plot,'li','');bin.title=monthName(m)+' · '+n;
@@ -263,6 +269,7 @@ function showYear(){
  if(leg)slip(zh?'✦ 地球上最长的一笔':'✦ Longest hop',placeName(leg-1)+' → '+placeName(leg)+' · ≈ '+number(6371.0088*pts[leg-1].angleTo(pts[leg])*(miles?0.621371192:1))+(miles?(zh?' 英里':' mi'):(zh?' 公里':' km')));
  if(frequent.count>1)slip(zh?'✦ 又见面啦':'✦ Back again',zh?placeName(frequent.i)+'在路线里出现了 '+frequent.count+' 次。':placeName(frequent.i)+' turned up '+frequent.count+' times.');
  add(card,'button',zh?(miles?'换成公里':'换成英里'):(miles?'Show km':'Show miles')).onclick=()=>{miles=!miles;showYear()};
+ letterEntry(add);
  if(location.protocol==='file:'){
   if(readingChats){add(card,'small',zh?'正在本机整理…':'Reading locally…');return}
   if(!reflections.size)add(card,'button',zh?'从 ChatGPT 导出包生成':'Use ChatGPT export').onclick=()=>chatPicker.click();
@@ -453,8 +460,11 @@ function paintStats(c,{km,cities,countries,days,meals,spread},img,miles,zh,year)
  c.save();c.translate(904,440);c.rotate(.12);
  c.fillStyle='#ffdaa5';c.beginPath();c.arc(0,0,111,0,Math.PI*2);c.fill();
  c.strokeStyle='#a76544';c.setLineDash([6,5]);c.lineWidth=3;c.beginPath();c.arc(0,0,100,0,Math.PI*2);c.stroke();
- const peak=Math.max(...spread),m=spread.indexOf(peak);
- label(zh?'最忙的月份':'Most cities',0,-18,29,'#76412d');label(zh?(m+1)+' 月':new Date(2024,m,1).toLocaleString('en',{month:'short'}),0,48,54,'#914429');c.restore();
+ const peak=Math.max(...spread);
+ const winners=spread.flatMap((n,i)=>n===peak?[i+1]:[]);
+ label(zh?'最忙的月份':'Most cities',0,-30,29,'#76412d');
+ label(winners.length<=4?winners.join('·'):(zh?winners.length+' 个月':winners.length+' months'),0,17,32,'#914429');
+ label(zh?'单月 '+peak+' 城':peak+' cities/mo',0,58,24,'#76412d');c.restore();
  c.fillStyle='#fff5de';c.beginPath();c.roundRect(68,775,944,557,36);c.fill();
  label(Math.round(km*(miles?.621371192:1)).toLocaleString('en-US'),540,936,132,'#99472f');
  label(zh?(miles?'英里 · 估算里程':'公里 · 估算里程'):(miles?'estimated miles':'estimated kilometers'),540,1000,36,'#90563e');
@@ -466,6 +476,7 @@ function paintStats(c,{km,cities,countries,days,meals,spread},img,miles,zh,year)
  });
  label(zh?'一月一日   ·   十二月三十一日':'January 1   ·   December 31',540,1401,31,'#364f61')
 }
+// LETTER_MODULE
 let privateVisible=true;
 const builtInDiary=typeof diary!=='undefined';
 const shareDialog=document.createElement('dialog');
