@@ -524,7 +524,7 @@ function openShare(){
  add('h3',tr('保存与分享','Save & share'));
  const poster=add('button',tr('保存年度统计图 · PNG','Save year poster · PNG'));
  add('p',tr('仅含数字和插画，无照片、地名或手记。','Counts and artwork only. No photos, places or notes.'));
- add('hr','');add('h3',tr('竖屏视频','Portrait video'));
+ add('hr','');add('h3',tr('横屏视频','Landscape video'));
  const pages=album.flatMap((group,i)=>group.map(([date,photos],j)=>({i,j,date,photos}))).filter(p=>p.photos.length);
  function selectRange(label){
   const row=add('label',label);const select=add('select','',row);
@@ -590,23 +590,34 @@ function openShare(){
  }
 }
 async function recordBook(pages,personal,sound,progress,cancel){
- const canvas=document.createElement('canvas');canvas.width=720;canvas.height=1280;
+ const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;
  const c=canvas.getContext('2d'),art=await getArt();
- const bg=document.createElement('canvas');bg.width=720;bg.height=1280;
- const paper=bg.getContext('2d');paper.scale(2/3,2/3);nightPaper(paper,1920);
+ const bg=document.createElement('canvas');bg.width=1280;bg.height=720;
+ const paper=bg.getContext('2d');const skyWash=paper.createLinearGradient(100,0,600,740);
+ ['#213557','#46597e','#887994','#ce948c'].forEach((v,i)=>skyWash.addColorStop([0,.48,.81,1][i],v));
+ paper.fillStyle=skyWash;paper.fillRect(0,0,1280,720);
+ for(let i=0;i<165;i++){
+  const x=i*619%1280,y=i*i*29%710;
+  paper.fillStyle='#ffe7a8';paper.beginPath();
+  for(let j=0;j<8;j++){let a=j*Math.PI/4,r=j%2?1:i%21?2:10;paper.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}
+  paper.fill()
+ }
+ paper.textAlign='center';paper.fillStyle='#fff8df';paper.font='72px CloudPen';paper.fillText('My Life',144,126);
+ paper.fillStyle='#ffe0a2';paper.fillText('on Earth',190,186);
+ paper.font='31px CloudPen';paper.fillText('__YEAR__',115,60);
  const stream=canvas.captureStream(25),chunks=[];
  let audio,rec,source,abort=false,error;
  const onHide=()=>{if(document.hidden)abort=true};
  document.addEventListener('visibilitychange',onHide);
  const preview=new T.WebGLRenderer({alpha:true,antialias:true});
- preview.setSize(500,500);
+ preview.setSize(1000,1000);
  const world=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.01,20);
  camera.position.z=3.12;
  const ball=new T.Group();ball.add(globe.children[0].clone());world.add(ball);
  const pin=cursor.clone();pin.scale.setScalar(1.7);pin.visible=true;ball.add(pin);
  const check=()=>{if(cancel()||abort||document.hidden)throw new DOMException('Cancelled','AbortError');if(error)throw error};
  function textLine(s,y,size,color='#fff6df',width=668){
-  c.textAlign='center';c.fillStyle=color;c.font=size+'px Georgia,"Kaiti SC",serif';c.fillText(s,360,y,width)
+  c.textAlign='center';c.fillStyle=color;c.font=size+'px Georgia,"Kaiti SC",serif';c.fillText(s,187,y,width)
  }
  async function loadPage(p){
   const photos=await Promise.all(p.photos.map(async src=>{const im=new Image();im.src=src;await im.decode();return im}));
@@ -631,8 +642,6 @@ async function recordBook(pages,personal,sound,progress,cancel){
   const preload=i=>i<pages.length?loadPage(pages[i]).catch(e=>{error=e}):null;
   let next=preload(1);
   const total=pages.length*4000+3000;
-  const cardCanvas=document.createElement('canvas');cardCanvas.width=1080;cardCanvas.height=1440;
-  paintStats(cardCanvas.getContext('2d'),yearFacts(rows,album,pts),art,miles,zh,'__YEAR__');
   check();rec.start();source?.start();
   const begin=performance.now();
   while(true){
@@ -641,31 +650,51 @@ async function recordBook(pages,personal,sound,progress,cancel){
    if(elapsed>=total)break;
    const index=Math.floor(elapsed/4000),f=elapsed%4000/4000;
    c.drawImage(bg,0,0);
-   if(index>=pages.length)c.drawImage(cardCanvas,0,160,720,960);
+   if(index>=pages.length){
+    c.drawImage(preview.domElement,300,-145,980,980);
+    drawFriends(c,art,230,369,276,3);
+    const data=yearFacts(rows,album,pts);
+    textLine(zh?data.cities+' 座城市   '+data.days+' 天':data.cities+' cities   '+data.days+' days',593,30);
+   }
    else{
     if(index!==k){page=index===k+1?await next:await loadPage(pages[index]);check();k=index;next=preload(k+1)}
     const {i,j,photos,date}=page;
     const a=pts[pages[Math.max(0,k-1)].i],b=pts[i];
     const point=arc(a,b,T.MathUtils.smoothstep(f,0,.22)).normalize();
     ball.quaternion.copy(orient(point));pin.position.copy(point).multiplyScalar(1.01);
-    preview.render(world,camera);c.drawImage(preview.domElement,185,15,350,350);
-    drawFriends(c,art,555,154+6*Math.sin(elapsed/480),220,['wave','picnic','look','night'].indexOf(album[i][j][4])<0?0:['wave','picnic','look','night'].indexOf(album[i][j][4]));
-    textLine([placeName(i),regionName(i)].filter(Boolean).join(' · '),407,43);
-    textLine('__YEAR__   ·   '+prettyDate(date),456,28);
-    const split=photos.length>1,cols=split?2:1,lines=Math.ceil(photos.length/cols);
-    const w=650/cols,h=594/lines;
+    preview.render(world,camera);c.drawImage(preview.domElement,312,-143,935,935);
+    drawFriends(c,art,255,276+6*Math.sin(elapsed/480),150,['wave','picnic','look','night'].indexOf(album[i][j][4])<0?0:['wave','picnic','look','night'].indexOf(album[i][j][4]));
+    textLine(prettyDate(date),380,24);
+    textLine(placeName(i),435,42,'#fff9e8',315);
+    textLine(regionName(i),482,26,'#ffe4a1',300);
+    const widths=photos.map(im=>photos.length===1?588:Math.min(im.width>=im.height?372:232,295*im.width/im.height+18));
+    const totalWidth=widths.reduce((a,b)=>a+b,0),scale=Math.min(1,800/totalWidth);
+    let left=781-totalWidth*scale/2;
     photos.forEach((im,n)=>{
-     const scale=Math.min((w-22)/im.width,(h-22)/im.height);
-     const W=im.width*scale,H=im.height*scale;
-     c.save();c.translate(360+((n%cols)-(Math.min(cols,photos.length-Math.floor(n/cols)*cols)-1)/2)*w,485+h*(Math.floor(n/cols)+.5));
-     c.rotate(n%2?.025:-.025);c.globalAlpha=Math.min(1,f*9);
-     c.fillStyle='#fff7e9';c.fillRect(-W/2-7,-H/2-7,W+14,H+14);c.drawImage(im,-W/2,-H/2,W,H);c.restore()
+     const w=widths[n]*scale;
+     const zoom=Math.min((w-18)/im.width,(photos.length===1?335:280)/im.height);
+     const W=im.width*zoom,H=im.height*zoom;
+     const opacity=T.MathUtils.smoothstep(f,.05+n*.045,.18+n*.045);
+     c.save();c.translate(left+w/2,(photos.length===1?296:[311,280,314][n])+45*(1-opacity));left+=w;
+     c.rotate((photos.length===1?-4:[-8,3,10][n])*Math.PI/180);c.globalAlpha=opacity;
+     c.shadowColor='#17244166';c.shadowBlur=15;c.shadowOffsetY=9;
+     c.fillStyle='#fff5db';c.fillRect(-W/2-9,-H/2-9,W+18,H+28);c.shadowColor='transparent';
+     c.drawImage(im,-W/2,-H/2,W,H);c.fillStyle='#eacd92cb';c.fillRect(-W*.18,-H/2-18,W*.36,23);c.restore()
     });
     if(personal){
-     const note=privateLine(i,j),parts=zh?Array.from(note):note.split(/(?<=\s)/);
-     c.font='31px Georgia,"Kaiti SC",serif';
-     const lines=[''];for(const token of parts){if(c.measureText(lines.at(-1)+token).width>642)lines.push('');lines[lines.length-1]+=token}
-     lines.slice(0,4).forEach((v,n)=>textLine(v+(n===3&&lines.length>4?'…':''),1122+n*42,31,'#243f54'))
+     function stick(note,x,y,w,angle,color){
+      if(!note)return;
+      c.save();c.translate(x,y);c.rotate(angle);c.font='25px Postcard,Georgia,"Kaiti SC",serif';c.textAlign='center';
+      const lines=[''];
+      for(const token of zh?Array.from(note):note.split(/(?<=\s)/)){if(c.measureText(lines.at(-1)+token).width>w-26)lines.push('');lines[lines.length-1]+=token}
+      const h=34+Math.min(lines.length,4)*31;c.fillStyle=color;c.fillRect(-w/2,-h/2,w,h);
+      c.fillStyle='#f9e5aaca';c.fillRect(-44,-h/2-9,88,21);
+      c.fillStyle='#293e4b';lines.slice(0,4).forEach((v,m)=>c.fillText(v+(m===3&&lines.length>4?'…':''),0,-h/2+42+31*m,w-24));c.restore()
+     }
+     stick(privateLine(i,j),205,587,320,-.07,'#fee4a6');
+     const day=new Date(jan+dayNo(date)*86400000).toISOString().slice(0,10);
+     const entry=typeof moments==='undefined'?null:moments[day];
+     if(entry)stick(memoryLabel(entry)+'  /  '+entry[zh?1:2],902,590,613,.026,'#dcefe1')
     }
    }
    progress(Math.floor(elapsed/total*100));await new Promise(resolve=>setTimeout(resolve,36))
