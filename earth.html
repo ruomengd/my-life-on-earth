@@ -81,6 +81,11 @@ body.travelling #city{overflow-wrap:anywhere;line-height:1.08}
 @media(max-width:720px){#regionLabel:not(:empty){max-width:60vw;font-size:13px}}
 #recap{pointer-events:auto;margin-top:6px;padding:5px 11px;font-size:12px}
 #finale{position:absolute;z-index:5;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-1deg);width:min(510px,83vw);max-height:62vh;overflow:auto;padding:clamp(15px,3vw,32px);box-sizing:border-box;background:linear-gradient(120deg,#fff9e6,#f9e7c8);color:#375366;border-radius:5px 12px 6px 10px;box-shadow:0 12px 45px #17284666;text-align:center;font:clamp(17px,2.3vw,24px)/1.3 CloudPen,Postcard,"Kaiti SC",serif;text-shadow:none}
+#finale article{display:block;text-align:left;font-size:.88em;padding:9px 12px;margin:10px 0;background:#fffaeb88;border-radius:8px}
+#finale article b{font:600 15px system-ui;color:#a65335;margin-bottom:4px}
+#finale .months{display:flex;align-items:end;justify-content:space-around;margin:6px 0;padding:0;list-style:none}
+#finale .months i{display:block;background:#649a9a;border-radius:5px;width:13px;margin:auto}
+#finale .months small{font-size:12px}
 #finale strong{display:block;color:#a2543c;font-size:1.4em;font-weight:400}
 #finale div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:14px 0;border-block:1px dashed #be976b}
 #finale b{display:block;font:normal 1.45em Georgia;color:#325568}
@@ -88,6 +93,24 @@ body.travelling #city{overflow-wrap:anywhere;line-height:1.08}
 #finale button{font:inherit;color:#934936;border:1px solid #cb9876;background:transparent;padding:2px 12px;margin-top:9px}
 body.ending section{visibility:hidden}
 @media(max-width:720px){#finale{top:50%;max-height:54vh}body.ending header{visibility:hidden}}
+aside>button{display:block;margin:5px 0 0 auto;pointer-events:auto;font:12px system-ui;padding:5px 11px}
+aside>br{display:none}
+#exports{box-sizing:border-box;width:min(420px,92vw);max-height:90dvh;overflow:auto;background:#fff5df;color:#294b5e;border:0;border-radius:20px;padding:22px;font:15px/1.45 system-ui;text-align:left}
+#exports::backdrop{background:#132f48aa}
+#exports h3{font:600 20px Georgia,"Songti SC",serif;margin:4px 0 14px}
+#exports hr{border:none;border-top:1px dashed #bda885;margin:18px 0}
+#exports p{color:#526271;font:14px/1.5 system-ui;letter-spacing:normal;margin:8px 0 14px}
+#exports button,#exports a{color:white;background:#305971;padding:9px 16px;font:15px system-ui;border-radius:16px;border:none;text-decoration:none;cursor:pointer}
+#exports a{display:inline-block;margin-top:10px}
+#exports label{display:flex;align-items:center;gap:8px;margin:12px 0}
+#exports input{width:18px;height:18px;accent-color:#ae593d}
+#exports select{width:80%;max-width:none;color:#274358;background:white;border:1px solid #d5ba94;flex:1;font:14px system-ui;padding:7px}
+#exports button:disabled{opacity:.5}
+#exports video,#exports img{max-height:45vh;max-width:100%;display:block;margin:auto}
+@media(max-width:720px){aside>button,#recap,#lang,#music{font-size:11px;padding:3px 7px;margin-top:3px}aside{top:2vh;z-index:7}}
+#verse:not(:empty){z-index:6;overflow-wrap:anywhere;pointer-events:auto;max-height:30vh;overflow:auto;white-space:pre-line}
+@media(min-width:721px){body.travelling section{bottom:19%;z-index:4}#verse:not(:empty){font-size:clamp(16px,min(1.65vw,3vh),26px);padding:15px 17px;margin:19px 0 12px}}
+@media(max-width:720px){#verse:not(:empty){max-height:15vh;font-size:clamp(14px,2vh,17px);line-height:1.28;top:52%;z-index:6}}
 </style>
 <!-- LICENSE_TEXT
 Coastlines: Natural Earth, 1:50m land. -->
@@ -150,23 +173,32 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){p
 const prettyDate=date=>zh?stamp(dayNo(date)):date;
 function yearFacts(rows,album,pts){
  const cities=new Map(),countries=new Set(),days=new Set();
+ const months=Array.from({length:12},()=>new Set()),mealDays=new Set(),nightDays=new Set(),pairs=new Set();
  let km=0,longest=0,leg=0;
  rows.forEach((r,i)=>{
   const key=JSON.stringify([r[4],r[6]]);
   if(r[6])countries.add(r[6]);
   if(!cities.has(key))cities.set(key,{i,count:0});
   cities.get(key).count++;
-  album[i].forEach(([d])=>days.add(d));
+  album[i].forEach(([d,photos,,,pose])=>{
+   days.add(d);
+   if(!photos?.length)return;
+   const m='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').indexOf(d.slice(0,3));
+   if(m>=0)months[m].add(key);
+   if(pose==='picnic')mealDays.add(d);
+   if(pose==='night')nightDays.add(d);
+   if(mealDays.has(d)&&nightDays.has(d))pairs.add(d)
+  });
   if(i){
    const distance=6371.0088*pts[i-1].angleTo(pts[i]);
    km+=distance;
    if(distance>longest){longest=distance;leg=i}
   }
  });
- return {km,leg,days:days.size,cities:cities.size,countries:countries.size,frequent:[...cities.values()].sort((a,b)=>b.count-a.count)[0]};
+ return {spread:months.map(m=>m.size),meals:mealDays.size,nights:nightDays.size,combo:pairs.size,km,leg,days:days.size,cities:cities.size,countries:countries.size,frequent:[...cities.values()].sort((a,b)=>b.count-a.count)[0]};
 }
 const card=document.getElementById('finale'),recapButton=document.getElementById('recap');
-let miles=false,facts,reflections=new Map(),badFile=false;
+let monthlyMode=false;let miles=false,facts,reflections=new Map(),badFile=false;
 function parseNotes(raw,year){
  const list=JSON.parse(raw);
  if(!Array.isArray(list)||!list.length||list.length>366)throw Error();
@@ -185,7 +217,7 @@ notePicker.onchange=async()=>{
  const file=notePicker.files[0];if(!file)return;
  try{
   if(file.size>1048576)throw Error();
-  reflections=parseNotes(await file.text(),'__YEAR__');badFile=false;
+  reflections=parseNotes(await file.text(),'__YEAR__');monthlyMode=false;badFile=false;
  }catch{badFile=true}
  notePicker.value='';update();
 };
@@ -196,7 +228,7 @@ chatPicker.type='file';chatPicker.accept='.zip,.json';
 chatPicker.onchange=async()=>{
  const file=chatPicker.files[0];if(!file)return;
  readingChats=true;badFile=chatFailed=false;update();
- try{reflections=await monthlyNotes(file,'__YEAR__')}catch{chatFailed=true}
+ try{reflections=await monthlyNotes(file,'__YEAR__');monthlyMode=true}catch{chatFailed=true}
  finally{readingChats=false;chatPicker.value='';update()}
 };
 function showYear(){
@@ -211,27 +243,47 @@ function showYear(){
  [km*(miles?0.621371192:1),cities,countries,days].forEach((v,i)=>{
   const box=add(grid,'span','');add(box,'b',number(v));add(box,'small',labels[i]);
  });
- if(leg)add(card,'span',(zh?'最长的一笔，画在':'The longest line went from ')+placeName(leg-1)+(zh?'和':' to ')+placeName(leg)+(zh?'之间。':'.'));
- if(frequent.count>1){
-  add(card,'br','');add(card,'span',zh?'翻着翻着，'+placeName(frequent.i)+'出现了 '+frequent.count+' 次。':placeName(frequent.i)+' turned up '+frequent.count+' times in these pages.');
- }else if(!leg)add(card,'span',zh?'这一年的故事，都装在了'+placeName(0)+'。':'A whole year tucked into '+placeName(0)+'.');
- add(card,'br','');
+ add(card,'button',zh?'保存与分享':'Save & share').onclick=openShare;add(card,'br','');
+ const {spread,meals,nights,combo}=facts;
+ const peak=Math.max(...spread),peakMonth=spread.indexOf(peak);
+ const monthName=m=>zh?(m+1)+'月':new Date(2024,m,1).toLocaleString('en',{month:'long'});
+ function slip(head,body){
+  const el=add(card,'article','');add(el,'b',head);add(el,'span',body)
+ }
+ if(peak){
+  slip(zh?'✦ 最忙的行李箱':'✦ Busiest suitcase',zh?monthName(peakMonth)+'的照片里有 '+peak+' 座城市。':monthName(peakMonth)+' had '+peak+(peak===1?' city':' cities')+' in the album.');
+  const plot=add(card,'ol','');plot.className='months';
+  spread.forEach((n,m)=>{
+   const bin=add(plot,'li','');bin.title=monthName(m)+' · '+n;
+   const bar=add(bin,'i','');bar.style.height=(3+36*n/peak)+'px';if(n===peak)bar.style.background='#bd5b39';
+   add(bin,'small',String(m+1))
+  })
+ }
+ if(meals)slip(zh?'✦ 相机先吃':'✦ Camera eats first',zh?'有 '+meals+' 天拍到了吃喝。'+(combo?'其中 '+combo+' 天，连夜色也一起打包了。':''):'Food and drinks on '+meals+' days.'+(combo?' Night views made the album on '+combo+' of them, too.':''));
+ if(leg)slip(zh?'✦ 地球上最长的一笔':'✦ Longest hop',placeName(leg-1)+' → '+placeName(leg)+' · ≈ '+number(6371.0088*pts[leg-1].angleTo(pts[leg])*(miles?0.621371192:1))+(miles?(zh?' 英里':' mi'):(zh?' 公里':' km')));
+ if(frequent.count>1)slip(zh?'✦ 又见面啦':'✦ Back again',zh?placeName(frequent.i)+'在路线里出现了 '+frequent.count+' 次。':placeName(frequent.i)+' turned up '+frequent.count+' times.');
  add(card,'button',zh?(miles?'换成公里':'换成英里'):(miles?'Show km':'Show miles')).onclick=()=>{miles=!miles;showYear()};
  if(location.protocol==='file:'){
   if(readingChats){add(card,'small',zh?'正在本机整理…':'Reading locally…');return}
   if(!reflections.size)add(card,'button',zh?'从 ChatGPT 导出包生成':'Use ChatGPT export').onclick=()=>chatPicker.click();
   if(chatFailed)add(card,'small',zh?'没有找到当年可用的对话。请检查年份、文件格式和大小。':'No usable chats. Check year, file format and size.');
   add(card,'button',reflections.size?(zh?'移除手记':'Clear notes'):(zh?'导入手记':'Import notes')).onclick=()=>{
-   if(reflections.size){reflections.clear();badFile=false;update()}else {chatFailed=false;notePicker.click()}
+   if(reflections.size){reflections.clear();monthlyMode=false;badFile=false;update()}else {chatFailed=false;notePicker.click()}
   };
   if(badFile)add(card,'strong',zh?'请选择 __YEAR__ 年的双语手记 JSON 文件。':'Choose a bilingual notes JSON file for __YEAR__.');
-  for(const [key,pair] of reflections){
+  if(privateVisible)for(const [key,pair] of reflections){
    add(card,'br','');add(card,'small',key);add(card,'br','');add(card,'span',pair[zh?0:1]);
+   const target=album.flatMap((pages,i)=>pages.map(([d,photos],j)=>({i,j,d,photos}))).find(p=>{
+    const day=new Date(jan+dayNo(p.d)*86400000).toISOString().slice(0,10);
+    return p.photos.length&&(monthlyMode?day.slice(0,7)===key.slice(0,7):day===key)
+   });
+   if(target)add(card,'button',zh?'看照片 ↗':'View photos ↗').onclick=()=>seek(target.i+(timings[target.i].offsets[target.j]+.1)/timings[target.i].duration);
   }
  }
 }
 recapButton.onclick=()=>{seek(last);overview=true;bookend=2;update()};
 function localize(){
+ shareLabels();
  recapButton.textContent=zh?'年末小结':'Year in review';
  document.documentElement.lang=zh?'zh-CN':'en';
  switcher.textContent=zh?'切换语言':'Language';
@@ -290,7 +342,7 @@ const center=pts[Math.floor(last/2)];globe.quaternion.copy(orient(center))
 let shown='',activeDay=0;
 const timings=album.map(pages=>{
  let offsets=[],time=.85;
- for(let [date,photos] of pages){offsets.push(time);time+=photos.length?2.6+.54*photos.length:1.1}
+ for(let [date,photos] of pages){offsets.push(time);time+=photos.length?4.4+.54*photos.length:1.1}
  return {offsets,leave:time,duration:time+2.25}
 });
 function turnPage(delta){
@@ -322,7 +374,7 @@ function update(){
 
 card.hidden=!(overview&&bookend===2);
 
-if(!card.hidden)showYear();
+if(!card.hidden)showYear();else card.replaceChildren();
 let i=Math.floor(pos),r=rows[i],t=timings[i],elapsed=(pos-i)*t.duration;
 let f=T.MathUtils.smoothstep(elapsed,t.leave+.68,t.duration);
 let j=activeDay=Math.max(0,t.offsets.findLastIndex(x=>x<=elapsed)),[date,photos]=album[i][j];
@@ -333,7 +385,12 @@ if(show&&shown!==i+':'+j){shown=i+':'+j;prints.classList.remove('show');prints.r
 const pose=overview?(bookend===2?'night':'wave'):(album[i][j][4]||'look');
 const companions=document.getElementById('friends');
 if(companions.dataset.scene!==pose)companions.dataset.scene=pose;
-prints.classList.toggle('show',show);verse.textContent=show?((reflections.size&&reflections.get(new Date(Date.UTC(__YEAR__,0,1+dayNo(date))).toISOString().slice(0,10)))||notes[i][j])[zh?0:1]:overview&&bookend===2?(zh?'地球又绕了太阳一圈。翻到最后，还是有几页想再看一遍。':'One more lap around the sun. A few pages I’d like to turn back to.') : '';
+prints.classList.toggle('show',show);const nextLine=show?playbackLine(i,j):'';
+if(verse.textContent!==nextLine){
+ verse.textContent=nextLine;
+ if(nextLine&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  verse.animate([{opacity:0,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:320})
+}
 line.value=calendarDay??(overview?(bookend===2?end:0):dayNo(date));jump.selectedIndex=overview?0:i+1;
 legs.forEach((l,k)=>l.geometry.setDrawRange(0,k<i?121:k===i?1+Math.floor(f*120):0));dots.forEach((d,k)=>d.visible=k<=i);
 cursor.visible=!overview;cursor.position.copy(i===last?pts[i]:arc(pts[i],pts[i+1],f)).multiplyScalar(1.008+(i===last?0:.102*pts[i].angleTo(pts[i+1])*Math.sin(Math.PI*f)))
@@ -360,6 +417,261 @@ if(follow)globe.quaternion.slerp(orient(overview?center:cursor.position.clone().
 R.render(scene,cam);let v=cursor.position.clone().applyMatrix4(globe.matrixWorld);tag.hidden=follow||overview||(playing&&pos%1>.32)||v.z<globe.scale.x**2/cam.position.z;
 if(!tag.hidden){v.project(cam);tag.style.left=(v.x+1)*innerWidth/2+12+'px';tag.style.top=(1-v.y)*innerHeight/2-30+'px';tag.textContent=destination(Math.floor(pos),activeDay);tag.style.left=Math.max(8,Math.min(innerWidth-tag.offsetWidth-8,(v.x+1)*innerWidth/2+12))+"px"}
 requestAnimationFrame(frame)}
+// The poster accepts aggregate counts and an illustration only.
+function nightPaper(c,h){
+ const g=c.createLinearGradient(0,0,0,h);
+ ['#183550','#326582','#83b9bf','#f9dab4'].forEach((v,i)=>g.addColorStop(i/3,v));
+ c.fillStyle=g;c.fillRect(0,0,1080,h);
+ for(let i=1;i<=115;i++){
+  let x=i*619%1080,y=i*i*29%Math.floor(h*.7),r=i%9?1+i%3:11;
+  c.fillStyle=i%3?'#ffebacac':'#fff6da';
+  c.beginPath();
+  for(let j=0;j<8;j++){let a=j*Math.PI/4,b=j%2?r*.28:r;c.lineTo(x+b*Math.cos(a),y+b*Math.sin(a))}
+  c.fill();
+ }
+}
+function drawFriends(c,img,x,y,size,pose=0){
+ const w=img.width/2,h=img.height/2;
+ c.drawImage(img,pose%2*w,Math.floor(pose/2)*h,w,h,x-size/2,y,size,size)
+}
+function paintStats(c,{km,cities,countries,days,meals,spread},img,miles,zh,year){
+ nightPaper(c,1440);
+ function label(str,x,y,size,ink='#fff1cd',font='Georgia'){
+  c.fillStyle=ink;c.textAlign='center';c.font=size+'px '+font+', "Songti SC", serif';c.fillText(str,x,y,920)
+ }
+ label('✧   '+year+'   ✧',540,118,53);
+ label(zh?'我在地球上的日子':'My Life on Earth',540,223,80,'#fff8df',zh?'"Kaiti SC"':'Georgia');
+ drawFriends(c,img,540,239,463,0);
+ const laps=km/40030;
+ const badge=laps>=.1?(zh?'约绕地球 '+laps.toFixed(2)+' 圈':'About '+laps.toFixed(2)+' laps around Earth'):(zh?'✧  这一年的足迹  ✧':'✧  My year on Earth  ✧');
+ label(badge,540,728,43,'#fff9dc');
+ c.save();c.translate(178,475);c.rotate(-.16);
+ c.fillStyle='#fff1cb';c.beginPath();c.arc(0,0,111,0,Math.PI*2);c.fill();
+ c.strokeStyle='#ae643e';c.setLineDash([6,5]);c.lineWidth=3;c.beginPath();c.arc(0,0,100,0,Math.PI*2);c.stroke();
+ label(zh?'相机先吃':'Food days',0,-19,zh?32:29,'#9c512d');
+ label(meals+(zh?' 天':''),0,50,54,'#99472f');c.restore();
+ c.save();c.translate(904,440);c.rotate(.12);
+ c.fillStyle='#ffdaa5';c.beginPath();c.arc(0,0,111,0,Math.PI*2);c.fill();
+ c.strokeStyle='#a76544';c.setLineDash([6,5]);c.lineWidth=3;c.beginPath();c.arc(0,0,100,0,Math.PI*2);c.stroke();
+ const peak=Math.max(...spread),m=spread.indexOf(peak);
+ label(zh?'最忙的月份':'Most cities',0,-18,29,'#76412d');label(zh?(m+1)+' 月':new Date(2024,m,1).toLocaleString('en',{month:'short'}),0,48,54,'#914429');c.restore();
+ c.fillStyle='#fff5de';c.beginPath();c.roundRect(68,775,944,557,36);c.fill();
+ label(Math.round(km*(miles?.621371192:1)).toLocaleString('en-US'),540,936,132,'#99472f');
+ label(zh?(miles?'英里 · 估算里程':'公里 · 估算里程'):(miles?'estimated miles':'estimated kilometers'),540,1000,36,'#90563e');
+ c.strokeStyle='#ceb58d';c.lineWidth=2;c.setLineDash([7,9]);c.beginPath();c.moveTo(130,1053);c.lineTo(950,1053);c.stroke();c.setLineDash([]);
+ const captions=zh?['城市','国家和地区','记录天数']:['Cities','Countries & regions','Days captured'];
+ [cities,countries,days].forEach((n,i)=>{
+  label(n,228+312*i,1172,86,'#224d66');
+  label(captions[i],228+312*i,1243,zh?36:29,'#325769')
+ });
+ label(zh?'一月一日   ·   十二月三十一日':'January 1   ·   December 31',540,1401,31,'#364f61')
+}
+let privateVisible=true;
+const builtInDiary=typeof diary!=='undefined';
+const shareDialog=document.createElement('dialog');
+shareDialog.id='exports';
+document.body.append(shareDialog);
+const controls=document.querySelector('aside');
+function control(handler){
+ const b=document.createElement('button');b.onclick=handler;controls.append(b);return b
+}
+const privateSwitch=control(()=>{privateVisible=!privateVisible;shareLabels();update()});
+const exportSwitch=control(openShare);
+function shareLabels(){
+ privateSwitch.textContent=privateVisible?(zh?'隐藏手记':'Hide notes'):(zh?'显示手记':'Show notes');
+ privateSwitch.setAttribute('aria-pressed',String(privateVisible));
+ exportSwitch.textContent=zh?'保存与分享':'Save & share'
+}
+function privateLine(i,j){
+ if(builtInDiary)return notes[i][j][zh?0:1];
+ const date=new Date(jan+dayNo(album[i][j][0])*86400000).toISOString().slice(0,10);
+ const exact=reflections.get(date);
+ if(exact)return exact[zh?0:1];
+ let best=8,near,monthEntry;
+ for(const [key,pair] of reflections){
+  const distance=Math.abs(Date.parse(key)-Date.parse(date))/86400000;
+  if(distance<best){best=distance;near=pair}
+  if(monthlyMode&&key.slice(0,7)===date.slice(0,7))monthEntry=pair
+ }
+ if(near)return (zh?'那几天还在想 · ':'Around then · ')+near[zh?0:1];
+ if(monthEntry)return (zh?'本月手记 · ':'This month · ')+monthEntry[zh?0:1];
+ return ''
+}
+function playbackLine(i,j){
+ const lineText=privateVisible?privateLine(i,j):'';
+ return lineText||(builtInDiary?'':notes[i][j][zh?0:1])
+}
+function getArt(){
+ const img=new Image();
+ img.src=getComputedStyle(document.getElementById('friends')).backgroundImage.slice(5,-2);
+ return img.decode().then(()=>img)
+}
+function openShare(){
+ playing=false;update();
+ const tr=(a,b)=>zh?a:b;
+ const panel=shareDialog;panel.replaceChildren();panel.showModal();
+ function add(tag,text,parent=panel){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+ const close=add('button','×');close.style.float='right';close.onclick=()=>panel.close();
+ add('h3',tr('保存与分享','Save & share'));
+ const poster=add('button',tr('保存年度统计图 · PNG','Save year poster · PNG'));
+ add('p',tr('仅含数字和插画，无照片、地名或手记。','Counts and artwork only. No photos, places or notes.'));
+ add('hr','');add('h3',tr('竖屏视频','Portrait video'));
+ const pages=album.flatMap((group,i)=>group.map(([date,photos],j)=>({i,j,date,photos}))).filter(p=>p.photos.length);
+ function selectRange(label){
+  const row=add('label',label);const select=add('select','',row);
+  pages.forEach(({i,date},k)=>select.add(new Option((k+1)+' · '+prettyDate(date)+' · '+placeName(i),k)));
+  return select
+ }
+ const from=selectRange(tr('从','From')),to=selectRange(tr('到','To'));
+ const here=Math.max(0,pages.findIndex(p=>p.i===Math.floor(pos)&&p.j===activeDay));
+ from.selectedIndex=overview?0:here;to.selectedIndex=overview?pages.length-1:here;
+ const duration=add('p','');
+ function check(label,on){const l=add('label',label),el=document.createElement('input');el.type='checkbox';el.checked=on;l.prepend(el);return el}
+ const sound=check(tr('配乐','Music'),audible);
+ const include=check(tr('包含私人手记','Include private notes'),false);
+ const start=add('button',tr('生成视频','Create video'));
+ const stop=add('button',tr('取消','Cancel'));stop.hidden=true;
+ const status=add('p',''),result=add('div','');
+ let busy=false,cancelled=false,url;
+ const clear=()=>{if(url)URL.revokeObjectURL(url);url=null;result.replaceChildren()};
+ panel.onclose=()=>{cancelled=true;clear()};
+ function estimate(){
+  const n=+to.value-Number(from.value)+1;
+  const selected=pages.slice(+from.value,+to.value+1);
+  const count=selected.filter(p=>privateLine(p.i,p.j)).length;
+  include.disabled=!count;if(!count)include.checked=false;
+  start.disabled=n<1||!pages.length;
+  duration.textContent=start.disabled?tr('请检查起止画面','Check the range'):tr('约 '+(n*4+3)+' 秒，含照片和城市名。有手记的画面 '+count+' 个。','About '+(n*4+3)+' s with photos and city names. '+count+' frames with notes.');
+  clear();status.textContent=''
+ }
+ from.onchange=to.onchange=sound.onchange=include.onchange=estimate;estimate();
+ function show(blob,ext,personal=false){
+  clear();url=URL.createObjectURL(blob);
+  const media=add(ext==='png'?'img':'video','',result);media.controls=true;media.playsInline=true;media.src=url;
+  const a=add('a',tr('保存文件','Save file')+' · '+ext.toUpperCase(),result);
+  a.href=url;a.download='My-Life-on-Earth-__YEAR__'+(personal?'-private':'')+'.'+ext;
+  if(ext==='png')a.click();
+  result.scrollIntoView({block:'nearest'})
+ }
+ poster.onclick=async()=>{
+  try{
+   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1440;
+   paintStats(canvas.getContext('2d'),yearFacts(rows,album,pts),await getArt(),miles,zh,'__YEAR__');
+   canvas.toBlob(b=>{if(b&&panel.open&&!busy){status.textContent='';show(b,'png')}})
+  }catch{status.textContent=tr('统计图生成失败，请重试。','Could not render the poster.')}
+ };
+ stop.onclick=()=>{cancelled=true};
+ start.onclick=async()=>{
+  if(busy)return;
+  const personal=include.checked;
+  if(personal&&!confirm(tr('所选手记将写进视频，收到视频的人都能看到。继续吗？','Anyone with the video will see the selected private notes. Continue?')))return;
+  cancelled=false;busy=true;clear();
+  const fields=[poster,from,to,start,sound,include];fields.forEach(e=>e.disabled=true);stop.hidden=false;
+  const selected=pages.slice(+from.value,+to.value+1);
+  const progress=n=>status.textContent=tr('请保持页面在前台 · ','Keep this tab visible · ')+n+'%';
+  progress(0);
+  try{
+   const blob=await recordBook(selected,personal,sound.checked,progress,()=>cancelled);
+   if(!cancelled){
+    status.textContent=personal?tr('含私人手记，请预览后再分享。','Private notes included. Review before sharing.'):tr('未包含私人手记，请预览后保存。','No private notes. Preview before saving.');
+    show(blob,blob.type.includes('mp4')?'mp4':'webm',personal)
+   }
+  }catch(e){status.textContent=cancelled||e.name==='AbortError'?tr('导出已取消','Export cancelled'):tr('导出失败。请用新版 Chrome 或 Safari，尝试缩短片段或关闭配乐。','Export failed. Try a shorter clip or turn off music in a recent Chrome or Safari.')}
+  finally{busy=false;stop.hidden=true;fields.forEach(e=>e.disabled=false);include.disabled=!selected.some(p=>privateLine(p.i,p.j))}
+ }
+}
+async function recordBook(pages,personal,sound,progress,cancel){
+ const canvas=document.createElement('canvas');canvas.width=720;canvas.height=1280;
+ const c=canvas.getContext('2d'),art=await getArt();
+ const bg=document.createElement('canvas');bg.width=720;bg.height=1280;
+ const paper=bg.getContext('2d');paper.scale(2/3,2/3);nightPaper(paper,1920);
+ const stream=canvas.captureStream(25),chunks=[];
+ let audio,rec,source,abort=false,error;
+ const onHide=()=>{if(document.hidden)abort=true};
+ document.addEventListener('visibilitychange',onHide);
+ const preview=new T.WebGLRenderer({alpha:true,antialias:true});
+ preview.setSize(500,500);
+ const world=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.01,20);
+ camera.position.z=3.12;
+ const ball=new T.Group();ball.add(globe.children[0].clone());world.add(ball);
+ const pin=cursor.clone();pin.scale.setScalar(1.7);pin.visible=true;ball.add(pin);
+ const check=()=>{if(cancel()||abort||document.hidden)throw new DOMException('Cancelled','AbortError');if(error)throw error};
+ function textLine(s,y,size,color='#fff6df',width=668){
+  c.textAlign='center';c.fillStyle=color;c.font=size+'px Georgia,"Kaiti SC",serif';c.fillText(s,360,y,width)
+ }
+ async function loadPage(p){
+  const photos=await Promise.all(p.photos.map(async src=>{const im=new Image();im.src=src;await im.decode();return im}));
+  return {...p,photos}
+ }
+ try{
+  if(sound){
+   audio=new AudioContext();await audio.resume();
+   const dest=audio.createMediaStreamDestination(),gain=audio.createGain();
+   source=audio.createBufferSource();source.loop=true;
+   const bytes=Uint8Array.from(atob(track.src.split(',')[1]),ch=>ch.charCodeAt(0));
+   source.buffer=await audio.decodeAudioData(bytes.buffer);source.connect(gain);gain.gain.value=.38;gain.connect(dest);
+   stream.addTrack(dest.stream.getAudioTracks()[0])
+  }
+  const mime=['video/mp4;codecs=avc1.42E01F'+(sound?',mp4a.40.2':''),'video/mp4','video/webm;codecs=vp8'+(sound?',opus':''),'video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mime)throw Error();
+  rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4300000});
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onerror=e=>{error=e.error||Error()};
+  const done=new Promise(resolve=>rec.onstop=resolve);
+  let page=await loadPage(pages[0]),k=0;
+  const preload=i=>i<pages.length?loadPage(pages[i]).catch(e=>{error=e}):null;
+  let next=preload(1);
+  const total=pages.length*4000+3000;
+  const cardCanvas=document.createElement('canvas');cardCanvas.width=1080;cardCanvas.height=1440;
+  paintStats(cardCanvas.getContext('2d'),yearFacts(rows,album,pts),art,miles,zh,'__YEAR__');
+  check();rec.start();source?.start();
+  const begin=performance.now();
+  while(true){
+   check();
+   const elapsed=performance.now()-begin;
+   if(elapsed>=total)break;
+   const index=Math.floor(elapsed/4000),f=elapsed%4000/4000;
+   c.drawImage(bg,0,0);
+   if(index>=pages.length)c.drawImage(cardCanvas,0,160,720,960);
+   else{
+    if(index!==k){page=index===k+1?await next:await loadPage(pages[index]);check();k=index;next=preload(k+1)}
+    const {i,j,photos,date}=page;
+    const a=pts[pages[Math.max(0,k-1)].i],b=pts[i];
+    const point=arc(a,b,T.MathUtils.smoothstep(f,0,.22)).normalize();
+    ball.quaternion.copy(orient(point));pin.position.copy(point).multiplyScalar(1.01);
+    preview.render(world,camera);c.drawImage(preview.domElement,185,15,350,350);
+    drawFriends(c,art,555,154+6*Math.sin(elapsed/480),220,['wave','picnic','look','night'].indexOf(album[i][j][4])<0?0:['wave','picnic','look','night'].indexOf(album[i][j][4]));
+    textLine([placeName(i),regionName(i)].filter(Boolean).join(' · '),407,43);
+    textLine('__YEAR__   ·   '+prettyDate(date),456,28);
+    const split=photos.length>1,cols=split?2:1,lines=Math.ceil(photos.length/cols);
+    const w=650/cols,h=594/lines;
+    photos.forEach((im,n)=>{
+     const scale=Math.min((w-22)/im.width,(h-22)/im.height);
+     const W=im.width*scale,H=im.height*scale;
+     c.save();c.translate(360+((n%cols)-(Math.min(cols,photos.length-Math.floor(n/cols)*cols)-1)/2)*w,485+h*(Math.floor(n/cols)+.5));
+     c.rotate(n%2?.025:-.025);c.globalAlpha=Math.min(1,f*9);
+     c.fillStyle='#fff7e9';c.fillRect(-W/2-7,-H/2-7,W+14,H+14);c.drawImage(im,-W/2,-H/2,W,H);c.restore()
+    });
+    if(personal){
+     const note=privateLine(i,j),parts=zh?Array.from(note):note.split(/(?<=\s)/);
+     c.font='31px Georgia,"Kaiti SC",serif';
+     const lines=[''];for(const token of parts){if(c.measureText(lines.at(-1)+token).width>642)lines.push('');lines[lines.length-1]+=token}
+     lines.slice(0,4).forEach((v,n)=>textLine(v+(n===3&&lines.length>4?'…':''),1122+n*42,31,'#243f54'))
+    }
+   }
+   progress(Math.floor(elapsed/total*100));await new Promise(resolve=>setTimeout(resolve,36))
+  }
+  check();rec.stop();await done;check();
+  if(!chunks.length)throw Error();
+  return new Blob(chunks,{type:rec.mimeType||mime})
+ }finally{
+  document.removeEventListener('visibilitychange',onHide);
+  if(rec?.state==='recording')rec.stop();
+  stream.getTracks().forEach(t=>t.stop());audio?.close();preview.dispose();preview.forceContextLoss()
+ }
+}
+shareLabels();
+
 localize();update();
 let start=rows.findIndex(r=>r[4]===decodeURIComponent(location.hash.slice(1)));
 if(start>=0)seek(start);
