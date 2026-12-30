@@ -66,13 +66,16 @@ def globe(im,i,cx,cy,r):
 def cover(end):
     im=bg.copy()
     text(im,150,year,106,font=root/'work/caveat.ttf')
-    text(im,280,'这一年，慢慢翻完了' if end else '我在地球上的日子',54)
+    if end:text(im,280,'这一年，慢慢翻完了',54)
+    else:
+        text(im,247,'My Life',100,'#fff9e7',root/'work/caveat.ttf',x=315)
+        text(im,340,'on Earth',100,'#ffe0a2',root/'work/caveat.ttf',x=385)
     globe(im,pages[-1 if end else 0][0],360,580,211)
     friends(im,'night' if end else 'wave',390,835,345)
     if end:
         text(im,1055,f'{len(dates)} 个日子      {len(set((r[4],r[6]) for r in rows))} 座城市',35)
         text(im,1130,f'{sum(len(x[1]) for i,j,x in pages)} 张照片',34)
-    else:text(im,1100,'My Life on Earth',68,font=root/'work/caveat.ttf')
+    else:text(im,1100,'一月一日    至    十二月三十一日',32)
     return im
 def page(i,j,x):
     im=bg.copy()

@@ -2,9 +2,9 @@
 
 A personal photo yearbook on a watercolor globe. Choose a year, then follow two bears and a rabbit through the places in your Photos library.
 
-**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/d68b3a466b58217d6b82c97685b3e6160df98988/downloads/My-Life-on-Earth-Mac.zip)** · v1.3.0 · macOS 15+ · Apple silicon & Intel
+**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/v1.5.0/downloads/My-Life-on-Earth-Mac.zip)** · v1.5.0 · macOS 15+ · Apple silicon & Intel
 
-**[完整仓库 v1.4.0 · Skill + MP4](https://github.com/ruomengd/my-life-on-earth/archive/refs/tags/v1.4.0.zip)** · 需要一次生成每日旁白、年末信和视频时，请下载完整仓库。独立 Mac 应用仍为 v1.3.0。
+**[完整仓库 v1.5.0 · Skill + MP4](https://github.com/ruomengd/my-life-on-earth/archive/refs/tags/v1.5.0.zip)** · 需要一次生成每日旁白、年末信和视频时，请下载完整仓库。独立 Mac 应用只负责照片回放。
 
 ## 用自己的 Agent 生成 · Run with your agent
 
@@ -14,7 +14,7 @@ A personal photo yearbook on a watercolor globe. Choose a year, then follow two 
 
 > $my-life-on-earth 帮我生成 2026 年私人回放。允许读取我的 Apple 照片和当前登录的 ChatGPT 里与这一年有关的对话，只发送一次提问，附上去重后的照片日期，让 ChatGPT 结合历史对话和记忆一次写完每天的双语旁白和年末信。生成中英文手记、照片与对话统计和一封信。只保存在本机，不要发布。
 
-换成年份和自己的称呼即可。首次使用请本人处理 macOS 照片权限和必要的网页登录。无需提供密码或 Cookie。多人共用浏览器时请指定账号。只想看照片可以直接说「只用照片」。如果看不到 Skill，要求 Agent 先读 `.agents/skills/my-life-on-earth/SKILL.md` 再按上述范围执行。需要让 Agent 有权在这台 Mac 上执行命令，处理本地文件，使用 Python 3.9+。若选择在线对话，还需浏览器操作能力。应用未经 Apple 公证，遇到拦截时可按下方步骤从源码构建。
+可以把 ChatGPT 换成你授权的其他智能助手，前提是它能读取你的历史对话或记忆。生成时会按真实来源署名。首次使用请本人处理 macOS 照片权限和必要的网页登录。无需提供密码或 Cookie。多人共用浏览器时请指定账号。只想看照片可以直接说「只用照片」。如果看不到 Skill，要求 Agent 先读 `.agents/skills/my-life-on-earth/SKILL.md` 再按上述范围执行。需要让 Agent 有权在这台 Mac 上执行命令，处理本地文件，使用 Python 3.9+。若选择在线对话，还需浏览器操作能力。应用未经 Apple 公证，遇到拦截时可按下方步骤从源码构建。
 
 Open the full checkout in a local Mac agent. In Codex, start a new chat in the repository and invoke the [repository skill](https://learn.chatgpt.com/docs/build-skills). Other agents can read the linked SKILL.md and follow the same steps. Requires macOS 15+, Python 3.9+ and local command execution. Browser control is needed for signed-in chat history. You handle system permission prompts and sign-in.
 
@@ -35,7 +35,7 @@ python3 -m venv "$ENV_DIR"
 "$ENV_DIR/bin/python" tools/movie.py "/path/to/Private-YEAR-ID.html" "/path/to/year.mp4"
 ```
 
-Append `--private` to include the scene notes and ChatGPT memories in the pixels. They cannot be hidden afterwards. Optionally pass `--font "/path/to/Chinese.ttf"`. The movie uses Chinese captions. The interactive HTML retains both languages and the separate year-end letter.
+Append `--private` to include the scene notes and assistant memories in the pixels. They cannot be hidden afterwards. Optionally pass `--font "/path/to/Chinese.ttf"`. The movie uses Chinese captions. The interactive HTML retains both languages and the separate year-end letter.
 
 ### 统计页 · Interactive yearbook
 
@@ -56,17 +56,11 @@ Unzip, drag the app to Applications, open it and choose a year. Grant Photos acc
 
 Back up any replay you want to keep, then regenerate your year with the updated app. Existing HTML files do not update automatically. Keep your own exports outside this repository.
 
-### 一封私人年末信 · One private letter
+### 给你的年末信 · A year-end letter for you
 
-[年度回放规范 · Annual workflow](YEARBOOK.md) covers photo selection, conversation matching, writing, names, privacy and exports.
+地图和年末小结共用一个窗口。点「年末小结」切换，点「回到地图」回到原来的位置。展开信封即可阅读，署名来自实际写信的助手。隐藏手记会一起隐藏照片便签、对话旁白和信件。信件只在回放中阅读，分享视频和海报不会带上它。
 
-在本机打开回放，进入「年末小结 → 导入年末信」，选择 UTF-8 TXT。年末页只展示一封信。可另存文字或单独导出无声信件视频。普通旅行视频和海报不会带信。隐藏手记也会隐藏信件入口。导入仅对当前标签页生效。私有 HTML 副本内嵌信件，隐藏不等于删除，请不要发送此文件。
-
-In a local replay, open **Year in review → Import letter** and select a UTF-8 text file. Save the text or export a separate silent letter video. The travel video never includes the letter. Imported letters last until reload. A private HTML copy created with the optional tools embeds the letter, even when hidden. Never share that file.
-
-Mac 应用不会自行登录或操作 ChatGPT。需要生成信件时，可让已授权的浏览器助手按规范使用本机模板和指定称呼。也可以直接使用任意来源的成稿。生成旅行回放不需要 ChatGPT。
-
-A browser-capable assistant with your permission can follow the workflow to request a letter using your local prompt and preferred spelling. The app itself does not sign in to ChatGPT or require an account. You can also bring a finished letter from any source.
+You can replace ChatGPT in the example request with an assistant that can access your own conversation history. The Skill passes its actual name via `finish RUN-ID --assistant "Assistant name"`. When the source is unknown, attribution is omitted. The replay does not sign in to a service. A compatible response uses the same one-request text format, regardless of provider. The optional raw conversation ZIP statistics parser is specific to ChatGPT exports.
 
 ### 保存与分享 · Save & share
 
@@ -83,35 +77,9 @@ Choose **Save & share** to save a 1080 × 1440 PNG with aggregate statistics and
 The busiest month counts distinct cities with selected photos, including ties. Food days count dates with food, tableware or drink scenes. Scene labels are estimates. One lap represents about 40,030 km.
 
 
-点「年末小结」或播放到最后，查看城市、国家和地区、回放中的日期数，以及相邻站点的球面距离之和。可切换公里和英里。坐标经过取整，里程是估算值。每站以城市和国家代码去重，社区不单独计数。
+点「年末小结」或播放到最后，查看城市、国家和地区、回放中的日期数，以及相邻站点的球面距离之和。距离以公里显示。坐标经过取整，里程是估算值。每站以城市和国家代码去重，社区不单独计数。
 
-Open Year in review or play to the end. Distance sums great-circle arcs between rounded stop coordinates. Switch between km and miles. City names are counted once per country code. Days count distinct dates in the replay.
-
-### 从 ChatGPT 一键整理 · ChatGPT export
-
-在任意个人账号中[申请导出数据](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data)，把 ZIP 保存在项目目录之外。用 Mac 打开新生成的本地回放，点 **年末小结 → 从 ChatGPT 导出包生成**，选择 ZIP 或 conversations.json。无需解压、登录或提供密钥。
-
-每月最多一条双语手记。程序按 Mac 本地日期筛选当年用户发言，优先当前对话分支，按主题出现的天数选取模板，标在该主题第一次出现的日期。没有匹配时只统计有可用发言的天数。结果可能误读上下文，可随时移除。不会把原话写入回放。
-
-[Export ChatGPT data](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data) and store the ZIP outside this project. In a new local replay, choose **Year in review → Use ChatGPT export** and select the ZIP or conversations.json. Processing stays in the browser tab. A keyword heuristic counts distinct days per theme in eligible user messages and picks one bilingual template per month. Dates use the Mac time zone. Review before showing anyone.
-
-Use a modern browser with DecompressionStream. Archives can contain conversations.json or numbered chunks, stored or deflated, up to 128 MiB per JSON and 512 MiB total. ZIP64 and encrypted archives are unsupported. Test with Node 23+ and Python 3 using `node tools/journal.test.cjs` and `node tools/recap.test.cjs`.
-
-### 可选手记 · Optional notes
-
-可用任意工具整理你愿意保留的对话片段，也可以自己写。在 Mac 本地回放的「年末小结」点「导入手记」，选择 UTF-8 JSON 文件。每个日期一条，中英文各不超过 180 字符，年份与回放一致。手记按日期列在末页，播放时随照片显示，优先匹配当天，否则找前后七天内最近的手记并标为「那几天还在想」。ChatGPT 自动月记还可回退到同月，并标为「本月手记」。没有匹配时保留照片配文。只在当前页面生效，刷新后清除，不随扫码分享。无需提供账号或完整聊天记录。
-
-Write your own notes or ask any assistant to summarize selected conversations. In the local file on Mac, choose **Year in review → Import notes**. Use one bilingual entry per date in the selected year, up to 180 characters per language. Notes appear during playback and in the yearbook. Exact dates take priority, followed by the nearest note within seven days marked “Around then”. Automatic ChatGPT summaries can also fall back to the same month marked “This month”. Unmatched photos keep their captions. Reload to clear. Notes stay in the tab and are excluded from QR sharing.
-
-```json
-[
-  {
-    "date": "2026-04-12",
-    "zh": "上个月还在练习怎么开口。今天，居然是我先打的招呼。",
-    "en": "Last month I was rehearsing what to say. Today I said hello first."
-  }
-]
-```
+Open Year in review or play to the end. Distance sums great-circle arcs between rounded stop coordinates. Distances are in kilometres. City names are counted once per country code. Days count distinct dates in the replay.
 
 ## 从源码构建
 

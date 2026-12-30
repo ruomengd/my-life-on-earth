@@ -157,6 +157,9 @@ def finish(args):
         print('reflections',len(entries),'of',len(dates),'missing',sorted(dates-set(entries)))
     require(len(letter.encode())<=250000,'Letter too long')
     if args.name and letter:require(args.name in letter,'Check preferred spelling')
+    source=getattr(args,'assistant',None) or ''
+    require(len(source)<=64 and not any(ord(c)<32 for c in source),'Use a short assistant name')
+    text=text.replace('/*ASSISTANT_SOURCE*/""',encode(source))
     markers={'/*CHAT_STATS*/null':links,'/*PAGE_NOTES*/{}':notes,'/*LOCAL_LETTER*/""':letter}
     for token in markers:require(text.count(token)==1,'Expected fresh app template')
     text=re.sub('|'.join(map(re.escape,markers)),lambda m:encode(markers[m.group()]),text)
@@ -174,6 +177,6 @@ if __name__=='__main__':
     modes=cli.add_subparsers(required=True)
     first=modes.add_parser('start');first.add_argument('year',type=int);first.add_argument('--demo',action='store_true');first.set_defaults(action=start)
     ask=modes.add_parser('request');ask.add_argument('run');ask.add_argument('--name');ask.set_defaults(action=request)
-    end=modes.add_parser('finish');end.add_argument('run');end.add_argument('--name');end.add_argument('--chats',type=Path);end.set_defaults(action=finish)
+    end=modes.add_parser('finish');end.add_argument('run');end.add_argument('--name');end.add_argument('--assistant');end.add_argument('--chats',type=Path);end.set_defaults(action=finish)
     args=cli.parse_args()
     args.action(args)

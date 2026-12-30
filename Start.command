@@ -5,7 +5,7 @@ app="$PWD/work/Bundle.app"
 res="$app/Contents/Resources"
 mkdir -p "$app/Contents/MacOS" "$res"
 cat > "$app/Contents/Info.plist" <<'PL'
-<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>local.mylifeonearth.photos</string><key>CFBundleName</key><string>My Life on Earth</string><key>CFBundleExecutable</key><string>Earth</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.3.0</string><key>CFBundleVersion</key><string>7</string><key>LSMinimumSystemVersion</key><string>15.0</string><key>NSLocalNetworkUsageDescription</key><string>仅在开启扫码时，将选定年份的回放发送到局域网中的手机。</string><key>NSPhotoLibraryUsageDescription</key><string>读取选定年份的照片、拍摄时间和位置，在本机生成回放。不修改照片。</string></dict></plist>
+<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>local.mylifeonearth.photos</string><key>CFBundleName</key><string>My Life on Earth</string><key>CFBundleExecutable</key><string>Earth</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.5.0</string><key>CFBundleVersion</key><string>9</string><key>LSMinimumSystemVersion</key><string>15.0</string><key>NSLocalNetworkUsageDescription</key><string>仅在开启扫码时，将选定年份的回放发送到局域网中的手机。</string><key>NSPhotoLibraryUsageDescription</key><string>读取选定年份的照片、拍摄时间和位置，在本机生成回放。不修改照片。</string></dict></plist>
 PL
 mkdir -p "$res/en.lproj" "$res/zh-Hans.lproj"
 cat > "$res/en.lproj/InfoPlist.strings" <<'EN'

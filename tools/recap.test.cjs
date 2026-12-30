@@ -2,7 +2,7 @@ const assert=require('node:assert/strict')
 const s=require('node:fs').readFileSync('earth.html','utf8')
 new Function(s.slice(s.lastIndexOf('<script>')+8,s.lastIndexOf('</script>')))
 const extract=(a,b)=>new Function(s.slice(s.indexOf('function '+a),s.indexOf(b))+';return '+a)()
-const parse=extract('parseNotes','const notePicker=')
+const parse=extract('parseNotes','const initialLinks=')
 const note={date:'2024-02-29',zh:'春天',en:'Spring'}
 assert.equal(parse(JSON.stringify([note]),2024).size,1)
 for(const list of [[note,note],[{...note,date:'2024-02-30'}],[{...note,en:''}],[]])assert.throws(()=>parse(JSON.stringify(list),2024))
@@ -24,9 +24,14 @@ const habits=facts([[0,0,0,0,'A','A','JP'],[0,0,0,0,'B','B','JP']],[[['Jan 01',[
 assert.deepEqual([habits.meals,habits.nights,habits.combo,habits.spread[0],habits.spread[1]],[1,1,1,2,0])
 const letterSource=require('node:fs').readFileSync('tools/letter.js','utf8')
 new Function(letterSource)
-const splitLetter=new Function(letterSource.slice(letterSource.indexOf('function splitLetter'),letterSource.indexOf('function openLetter'))+'return splitLetter')()
-const sample='Hello 🌏\n'+'全部文字'.repeat(99)
-const pages=splitLetter(sample,x=>Array.from(x).length,12,5)
-assert(pages.every(p=>p.length<=5))
-assert.equal(pages.flat().join(''),sample.replace('\n',''))
+const render=new Function('privateVisible','zh','card',letterSource.replace('/*LOCAL_LETTER*/""','"Test"').replace('/*ASSISTANT_SOURCE*/""','"Other assistant"')+';return letterEntry')
+for(const visible of [true,false]){
+ const nodes=[]
+ render(visible,true,{} )((p,tag,text)=>{nodes.push([tag,text]);return {}})
+ assert.deepEqual(nodes,visible?[['details',''],['summary','✉  给你的年末信'],['small','来自 Other assistant'],['article','Test']]:[])
+}
+assert(!s.includes('导入手记')&&!s.includes('换成英里'))
 assert(!s.slice(s.indexOf('async function recordBook')).includes('annualLetter'))
+assert(s.includes('translate="no" aria-label="My Life on Earth"'))
+assert(!s.includes("querySelector('h1').innerHTML"))
+assert(!s.includes('html:lang(zh) header h1'))

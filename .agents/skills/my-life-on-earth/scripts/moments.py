@@ -29,10 +29,10 @@ def attach(s,entries):
 </style>""",1)
     s=s.replace('function update(){',"""const moments="""+json.dumps(entries,ensure_ascii=True).replace('<','\\u003c')+""";
 const thoughtCard=document.createElement('article');thoughtCard.id='thoughtCard';thoughtCard.hidden=true;document.body.append(thoughtCard);
-let thoughtOn=true;
-function memoryLabel(v){return (zh?'AI 回忆 · ':'AI memory · ')+(zh?{D:'当天',W:'那几天',M:'那个月',S:'那一季',Y:'这一年'}:{D:'That day',W:'Around then',M:'That month',S:'That season',Y:'This year'})[v[0]]}
+
+function memoryLabel(v){return (zh?'回忆 · ':'Memory · ')+(zh?{D:'当天',W:'那几天',M:'那个月',S:'那一季',Y:'这一年'}:{D:'That day',W:'Around then',M:'That month',S:'That season',Y:'This year'})[v[0]]}
 function thought(day,visible){
- const v=moments[day],on=!!(visible&&privateVisible&&thoughtOn&&v);
+ const v=moments[day],on=!!(visible&&privateVisible&&v);
  document.body.classList.toggle('paired',on);
  thoughtCard.hidden=!on;
  if(!on){thoughtCard.replaceChildren();return}
@@ -45,14 +45,10 @@ function thought(day,visible){
 function update(){""",1)
     s=s.replace('const nextLine=show?',"""thought(new Date(jan+dayNo(date)*86400000).toISOString().slice(0,10),show);
 const nextLine=show?""")
-    s=s.replace('function shareLabels(){',"""const toggleThought=control(()=>{thoughtOn=!thoughtOn;shareLabels();update()});
-function shareLabels(){
- toggleThought.hidden=!privateVisible;toggleThought.style.display=privateVisible?'block':'none';
- toggleThought.textContent=thoughtOn?(zh?'隐藏旁白':'Hide reflection'):(zh?'显示旁白':'Show reflection');""")
     s=s.replace('time+=photos.length?4.4','time+=photos.length?6.2')
     s=s.replace(' drawInsights(add);',""" drawInsights(add);
- if(privateVisible&&thoughtOn){
-  const pile=add(card,'details','');add(pile,'summary',zh?'翻看对话旁白':'Browse reflections');
+ if(privateVisible&&chapter===0){
+  const pile=add(card,'details','');add(pile,'summary',zh?'✎  翻看对话旁白':'✎  Browse reflections');
   for(const [date,v] of Object.entries(moments).sort()){
    const button=add(pile,'button',date+' · '+memoryLabel(v)+' · '+v[zh?1:2]+' ↗');
    button.onclick=()=>{

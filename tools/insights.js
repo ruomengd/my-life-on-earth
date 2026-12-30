@@ -58,7 +58,7 @@ function drawInsights(add){
  if(!privateVisible||!audit){labels.pop();if(chapter===3)chapter=0}
  const menu=add(card,'nav','');menu.className='bookTabs';
  const paint=()=>{showYear();card.scrollTop=0};
- labels.forEach((label,k)=>{const b=add(menu,'button',label);b.setAttribute('aria-pressed',String(k===chapter));b.onclick=()=>{chapter=k;paint()}});
+ labels.forEach((label,k)=>{const b=add(menu,'button',['▦ ','◎ ','◉ ','✎ '][k]+label);b.setAttribute('aria-pressed',String(k===chapter));b.onclick=()=>{chapter=k;paint()}});
  const sheet=add(card,'main','');sheet.className='insight';
  function jumpTo(target){
   const {i,j}=target;seek(i+(timings[i].offsets[j]+.14)/timings[i].duration)

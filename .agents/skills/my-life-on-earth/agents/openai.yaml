@@ -1,4 +1,4 @@
 interface:
   display_name: "My Life on Earth"
   short_description: "Turn Apple Photos and optional chats into a private yearbook"
-  default_prompt: "Use $my-life-on-earth to build my private annual replay from Apple Photos and authorized ChatGPT conversations."
+  default_prompt: "Use $my-life-on-earth to build my private annual replay from Apple Photos and authorized assistant conversations."
