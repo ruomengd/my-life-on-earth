@@ -1,6 +1,6 @@
 # My Life on Earth
 
-**English**　·　[简体中文](README.zh-CN.md)
+**English**　·　[简体中文](docs/zh-CN/#readme)
 
 **What would your year look like on a tiny spinning planet?**
 

@@ -1,12 +1,12 @@
 # My Life on Earth
 
-[English](README.md)　·　**简体中文**
+[English](../../#readme)　·　**简体中文**
 
 **如果把这一年放在一颗会转的小星球上，会是什么样子？**
 
 选一年，水彩地球就从一座城市转到下一座。镜头拉近，照片像明信片一样浮出来。两只熊和一只兔子已经收拾好行李了。
 
-<p align="center"><img src="docs/images/preview-zh.gif" width="760" alt="从教堂山转到悉尼，照片浮在水彩地球上"></p>
+<p align="center"><img src="../images/preview-zh.gif" width="760" alt="从教堂山转到悉尼，照片浮在水彩地球上"></p>
 
 ## 轮到你的相册了
 
@@ -42,10 +42,10 @@ codex '$my-life-on-earth 帮我用 Apple 照片做 2026 年回顾。把入选日
 
 想知道全年聊了多少次？可以另行提供 ChatGPT 导出包，在本机统计。生成回忆和信不需要导出聊天记录。
 
-![示例行程的水彩地球](docs/images/map-zh.jpg)
+![示例行程的水彩地球](../images/map-zh.jpg)
 
-![年末小结里的月份、足迹和信件](docs/images/year-zh.jpg)
+![年末小结里的月份、足迹和信件](../images/year-zh.jpg)
 
 想发给朋友，可以选一段视频或一张统计图。互动文件留给自己，隐藏后的照片、地点和私人文字仍在文件里。以上演示使用虚构行程。
 
-[素材来源与授权](docs/AGENT-GUIDE.md#credits)
+[素材来源与授权](../AGENT-GUIDE.md#credits)
