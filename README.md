@@ -2,7 +2,34 @@
 
 A personal photo yearbook on a watercolor globe. Choose a year, then follow two bears and a rabbit through the places in your Photos library.
 
-**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/249069e92a9e581417e8e7942284c4690b367314/downloads/My-Life-on-Earth-Mac.zip)** · v1.2.0 · macOS 15+ · Apple silicon & Intel
+**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/d68b3a466b58217d6b82c97685b3e6160df98988/downloads/My-Life-on-Earth-Mac.zip)** · v1.3.0 · macOS 15+ · Apple silicon & Intel
+
+## 用自己的 Agent 生成 · Run with your agent
+
+[下载完整仓库 ZIP · Download repository](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip) · [Skill](.agents/skills/my-life-on-earth/SKILL.md) · [生成规范 · Workflow](YEARBOOK.md)
+
+在 Mac 上解压完整仓库，或运行 `git clone https://github.com/ruomengd/my-life-on-earth.git`。用本地 Codex 打开仓库根目录，新建对话，发送下面一句话。仓库自带 Skill 和预编译应用，无需全局安装 Skill。单独的 Mac 应用 ZIP 不含 Skill。
+
+> $my-life-on-earth 帮我生成 2026 年私人回放。允许读取我的 Apple 照片和当前登录的 ChatGPT 里与这一年有关的对话，并在该账号发一次年末信提问。生成中英文手记、照片与对话统计和一封信。只保存在本机，不要发布。
+
+换成年份和自己的称呼即可。首次使用请本人处理 macOS 照片权限和必要的网页登录。无需提供密码或 Cookie。多人共用浏览器时请指定账号。只想看照片可以直接说「只用照片」。如果看不到 Skill，要求 Agent 先读 `.agents/skills/my-life-on-earth/SKILL.md` 再按上述范围执行。需要让 Agent 有权在这台 Mac 上执行命令，处理本地文件，使用 Python 3.9+。若选择在线对话，还需浏览器操作能力。应用未经 Apple 公证，遇到拦截时可按下方步骤从源码构建。
+
+Open the full checkout in a local Mac agent. In Codex, start a new chat in the repository and invoke the [repository skill](https://learn.chatgpt.com/docs/build-skills). Other agents can read the linked SKILL.md and follow the same steps. Requires macOS 15+, Python 3.9+ and local command execution. Browser control is needed for signed-in chat history. You handle system permission prompts and sign-in.
+
+> $my-life-on-earth Make my private 2026 yearbook. Use Apple Photos and relevant chats in my current ChatGPT account. Send one prompt there for my year-end letter. Include bilingual notes, photo and chat insights, and one letter. Keep everything local and do not publish.
+
+The agent may process selected text through its model. The letter prompt goes to the chosen ChatGPT account. Use Photos alone if you prefer to avoid online processing. Never give the agent passwords, cookies or tokens. Each run creates a new folder under `~/Library/Application Support/My Life on Earth/Runs/`. The final private HTML embeds personal data. Hiding a panel does not redact the file.
+
+### 统计页 · Interactive yearbook
+
+- **日历 · Days** — 点月份查看入选照片数和所在城市。可回到入选最多的一天、最长连续拍照记录。Counts use selected photos for streaks, weekday patterns and monthly highlights.
+- **足迹 · Places** — 同日多城、反复往来的城市组合、重访与常拍城市。Repeated pairs are consecutive selected cities in either direction. They do not imply direct flights.
+- **镜头 · Scenes** — 以照片组为单位统计美食、夜景、风景等场景。Each group gets one scene label.
+- **对话 · Chats** — 只对有数据的私人回放显示。网页检索是抽样，不能当作全部历史。可选提供本机 ChatGPT 导出 ZIP，按 Mac 本地日期统计当前对话分支的用户发言数、聊天日、重合日和特别日子。照片按拍摄地日期，跨时区时可能差一天。Matched dates show overlap, not proof of what a chat was about. A supplied export gives counts for that file. Browser samples are labeled separately. Hiding notes also hides this panel.
+
+For an offline smoke test from the root, run `python3 tools/skill_test.py` with Node.js installed. This uses a temporary home directory, fictional data and the actual packaged template. It never requests Photos or ChatGPT access.
+
+## 单独使用 Mac 应用 · Standalone app
 
 解压后把应用拖到「应用程序」，打开后选择年份，授权访问照片并生成。无需安装开发工具。需要含日期和定位的照片，iCloud 原片可能需要联网下载。生成后可在 Mac 上播放，或用同一可信 Wi-Fi 下的手机扫码观看。此版本只有本地签名，未经 Apple 公证，首次打开可能被系统拦截。下方提供源码构建方法。
 
