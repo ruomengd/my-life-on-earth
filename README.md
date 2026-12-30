@@ -2,7 +2,7 @@
 
 A personal photo yearbook on a watercolor globe. Choose a year, then follow two bears and a rabbit through the places in your Photos library.
 
-**[下载 Mac 版 · Download for Mac](https://github.com/ruomengd/my-life-on-earth/raw/refs/heads/main/downloads/My-Life-on-Earth-Mac.zip)** · v1.0.1 · macOS 15+ · Apple silicon & Intel
+**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/70a08bc3826b5e85bf9ee4da1c67e69eccd8ed0f/downloads/My-Life-on-Earth-Mac.zip)** · v1.0.1 · macOS 15+ · Apple silicon & Intel
 
 解压后把应用拖到「应用程序」，打开后选择年份，授权访问照片并生成。无需安装开发工具。需要含日期和定位的照片，iCloud 原片可能需要联网下载。生成后可在 Mac 上播放，或用同一可信 Wi-Fi 下的手机扫码观看。此版本只有本地签名，未经 Apple 公证，首次打开可能被系统拦截。下方提供源码构建方法。
 
