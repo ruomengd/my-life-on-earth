@@ -1,1 +1,3 @@
 For an annual photo replay request, load [.agents/skills/my-life-on-earth/SKILL.md](.agents/skills/my-life-on-earth/SKILL.md) and follow it from this repository. For development and tests use synthetic fixtures only. Do not use a contributor's Photos library or ChatGPT account for a test unless they ask for that specific use. Never stage generated replays, exports, personal prompts, letters or credentials.
+
+Read [the agent guide](docs/AGENT-GUIDE.md) for dependencies, permission handling, build fallback, export options and tests. Handle those steps yourself unless the owner must grant access. The two README files are for visitors.

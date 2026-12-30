@@ -103,11 +103,26 @@ function drawInsights(add){
   top.slice(0,5).forEach((p,n)=>entry((n+1)+'  ·  '+placeName(p.i),tr(p.count+' 张入选，分布在 '+p.dates.size+' 天。',p.count+' photos over '+p.dates.size+' days.'),p))
  }
  if(chapter===2){
-  const categories={picnic:tr('相机先吃','Food & drink'),night:tr('夜色收藏家','After dark'),look:tr('风景专座','Scenery'),wave:tr('打招呼和其他画面','Greetings & other scenes')};
-  entry(tr('三只旅伴，演了 '+data.frames+' 场','Three friends, '+data.frames+' scenes'),tr('共 '+data.total+' 张照片。每组只统计一个主场景。',data.total+' photos. One main scene per group.'));
-  scenes.forEach(p=>entry(categories[album[p.i][p.j][4]],tr(p.count+' 组 · '+p.days.size+' 天 · '+p.cities.size+' 座城市',p.count+' groups · '+p.days.size+' days · '+p.cities.size+' cities'),p));
-  const feasts=days.filter(d=>d.themes.has('night')&&d.themes.has('picnic'));
-  if(feasts.length)entry(tr('吃完还想看看夜色','Food and night views'),feasts.length+tr(' 天两种画面都拍到了，比如 ',' days with both, including ')+prettyDate(feasts[0].label)+' · '+name(feasts[0]),feasts[0])
+  const counts=months.map(m=>m.count);
+  const single=days.filter(d=>d.count===1);
+  const busy=days.filter(d=>d.count>=5);
+  const weekend=days.reduce((n,d)=>n+([0,6].includes(new Date(d.iso).getUTCDay())?d.count:0),0);
+  entry(tr('入选 '+data.total+' 张照片，拍于 '+days.length+' 天',data.total+' selected photos across '+days.length+' days'),
+    tr('平均每个拍照日入选 '+(data.total/days.length).toFixed(1)+' 张。',(data.total/days.length).toFixed(1)+' selected photos per active day.'));
+  const monthly=add(sheet,'ol','');monthly.className='photoCounts';
+  counts.forEach((n,i)=>{
+   const b=add(monthly,'button','');b.disabled=!n;
+   add(b,'small',zh?(i+1)+'月':monthName(i).slice(0,3));
+   add(b,'b',String(n));b.title=monthName(i)+' · '+n;
+   b.onclick=()=>{chosenMonth=i;chapter=0;paint()}
+  });
+  if(single.length)entry(tr('只留一张的日子','One photo to remember'),tr('有 '+single.length+' 天只入选了一张照片。','Just one photo made the cut on '+single.length+' days.'),single[0]);
+  if(busy.length)entry(tr('一张放不下','Five or more'),tr('有 '+busy.length+' 天入选了至少 5 张照片，共 '+busy.reduce((n,d)=>n+d.count,0)+' 张。',busy.length+' days contributed at least five photos each, '+busy.reduce((n,d)=>n+d.count,0)+' in total.'),busy[0]);
+  entry(tr('周末的相册','Weekend photos'),tr('周六和周日共入选 '+weekend+' 张，占 '+Math.round(100*weekend/data.total)+'%。',weekend+' photos on Saturdays and Sundays, '+Math.round(100*weekend/data.total)+'% of the selection.'));
+  for(const [title,day] of [[tr('年初的第一张','First photo'),days[0]],[tr('年末的最后一张','Last photo'),days.at(-1)]]){
+   const target=day===days[0]?data.first:data.last;
+   entry(title,prettyDate(day.label)+' · '+placeName(target.i),target)
+  }
  }
  if(chapter===3&&audit){
   const count=Object.keys(audit.days).length;
