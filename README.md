@@ -2,13 +2,30 @@
 
 A personal photo yearbook on a watercolor globe. Choose a year, then follow two bears and a rabbit through the places in your Photos library.
 
-**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/70a08bc3826b5e85bf9ee4da1c67e69eccd8ed0f/downloads/My-Life-on-Earth-Mac.zip)** · v1.0.1 · macOS 15+ · Apple silicon & Intel
+**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/f44131aa9013df20180863a1087e183323d2ecb4/downloads/My-Life-on-Earth-Mac.zip)** · v1.1.0 · macOS 15+ · Apple silicon & Intel
 
 解压后把应用拖到「应用程序」，打开后选择年份，授权访问照片并生成。无需安装开发工具。需要含日期和定位的照片，iCloud 原片可能需要联网下载。生成后可在 Mac 上播放，或用同一可信 Wi-Fi 下的手机扫码观看。此版本只有本地签名，未经 Apple 公证，首次打开可能被系统拦截。下方提供源码构建方法。
 
 Unzip, drag the app to Applications, open it and choose a year. Grant Photos access to generate your replay. Use geotagged photos with capture dates. iCloud originals may require a connection. No developer tools are needed for the download. This build is ad hoc signed and has no Apple notarization. macOS may block it. Source build instructions follow.
 
+已有旧版回放时，请用新应用重新生成，先备份需要保留的同年 HTML。安装包仅含应用与通用素材。个人照片、聊天导出包和生成的回放请保存在仓库之外。
+
+Back up any replay you want to keep, then regenerate your year with the updated app. Existing HTML files do not update automatically. Keep your own exports outside this repository.
+
+### 保存与分享 · Save & share
+
+- **统计图** · 在右上角点「保存与分享」，保存 1080 × 1440 PNG。只含年度汇总数字、月份和插画，不含照片、地名、路线或手记。
+- **视频** · 选择第一帧和最后一帧，可选配乐。每帧约四秒，末尾三秒展示全年统计图，即使只截取一段也会包含全年统计。导出期间保持标签页在前台，预览后再保存。长视频占用更多内存。
+- **手记** · 回放默认显示，可随时隐藏。每次打开导出面板都默认不带手记。勾选并确认后，文字会直接出现在视频里。视频仍含所选照片和城市名，分享前请逐帧检查。不要公开原始 HTML。
+
+Choose **Save & share** to save a 1080 × 1440 PNG with aggregate statistics and artwork only. For a 720 × 1280 video, choose the first and last frames, music and optional notes. Allow four seconds per frame plus a three-second full-year poster, even for short clips. Keep the tab visible. Preview before saving. Recent Chrome is recommended. Format depends on the browser’s MediaRecorder support (MP4 or WebM). Playback starts with notes visible. Video export excludes notes by default each time you open the panel. Videos still show photos and city names.
+
 ### 年末小结 · Year in review
+
+「最忙的行李箱」按各月入选照片涉及的不同城市数统计，并列时海报显示最早月份。「相机先吃」统计识别出食物、餐具或饮品场景的日期数。夜景与餐饮同一天只表示两种画面都出现过。绕地球圈数按约 40,030 公里一圈换算。
+
+The busiest month counts distinct cities with selected photos, with ties going to the earliest month on the poster. Food days count dates with food, tableware or drink scenes. Scene labels are estimates. One lap represents about 40,030 km.
+
 
 点「年末小结」或播放到最后，查看城市、国家和地区、回放中的日期数，以及相邻站点的球面距离之和。可切换公里和英里。坐标经过取整，里程是估算值。每站以城市和国家代码去重，社区不单独计数。
 
@@ -26,9 +43,9 @@ Use a modern browser with DecompressionStream. Archives can contain conversation
 
 ### 可选手记 · Optional notes
 
-可用任意工具整理你愿意保留的对话片段，也可以自己写。在 Mac 本地回放的「年末小结」点「导入手记」，选择 UTF-8 JSON 文件。每个日期一条，中英文各不超过 180 字符，年份与回放一致。手记按日期列在末页，同日有照片时替换原配文。只在当前页面生效，刷新后清除，不随扫码分享。无需提供账号或完整聊天记录。
+可用任意工具整理你愿意保留的对话片段，也可以自己写。在 Mac 本地回放的「年末小结」点「导入手记」，选择 UTF-8 JSON 文件。每个日期一条，中英文各不超过 180 字符，年份与回放一致。手记按日期列在末页，播放时随照片显示，优先匹配当天，否则找前后七天内最近的手记并标为「那几天还在想」。ChatGPT 自动月记还可回退到同月，并标为「本月手记」。没有匹配时保留照片配文。只在当前页面生效，刷新后清除，不随扫码分享。无需提供账号或完整聊天记录。
 
-Write your own notes or ask any assistant to summarize selected conversations. In the local file on Mac, choose **Year in review → Import notes**. Use one bilingual entry per date in the selected year, up to 180 characters per language. Notes appear on the final page and replace captions on matching dates. Reload to clear. Notes stay in the tab and are excluded from QR sharing.
+Write your own notes or ask any assistant to summarize selected conversations. In the local file on Mac, choose **Year in review → Import notes**. Use one bilingual entry per date in the selected year, up to 180 characters per language. Notes appear during playback and in the yearbook. Exact dates take priority, followed by the nearest note within seven days marked “Around then”. Automatic ChatGPT summaries can also fall back to the same month marked “This month”. Unmatched photos keep their captions. Reload to clear. Notes stay in the tab and are excluded from QR sharing.
 
 ```json
 [
