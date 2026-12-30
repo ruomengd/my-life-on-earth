@@ -14,15 +14,25 @@ Pick a year from Apple Photos. A watercolor globe turns from city to city, and y
 
 **Photos only**　Unzip the app, pick a year and allow Photos access. Use a Mac running macOS 15 or later and photos with dates and locations. You can watch the replay on your phone, too.
 
-**Photos + memories**　Your camera remembers the view. Your assistant might remember the oddly specific question you were asking that week. Unzip the full project, open the folder in your Mac agent and send this.
+**Want memories and a year-end letter too?** Unzip the full project and open it with an agent on your Mac. Once you grant Photos access and sign in to your chat account, one instruction covers the whole project.
 
-> Make my yearbook for 2026. Use my Apple Photos and send one request with the selected dates to my signed-in ChatGPT account for memories and a year-end letter. Save the replay and a landscape video locally. Keep everything private.
+> Make my 2026 yearbook from Apple Photos. Send the selected dates once to my signed-in ChatGPT account for memories and a year-end letter based on past chats. Write a note for each photo group. Save an interactive replay with annual stats and a landscape video with private notes locally. Do not publish anything.
 
-Change the year or name another assistant with access to your chats. If macOS blocks the app, ask your agent to build it from the folder.
+Change the year or choose another assistant that can consult its chat history. The Mac app alone includes the photo replay and annual stats.
 
-## One last page
+## Two ways to remember a day
 
-Which city kept drawing you back? How many photos came from weekends? Open a month to revisit the photos, or unfold a letter from your assistant.
+Your camera caught the ocean. Your chat history remembers you asking, “Is an exclamation point too much for this email?” Both can turn up on the same page.
+
+- **Photos trace the route.** Your Mac groups photos by date and place. Those groups also supply the city count, estimated distance between stops and share of photos taken on weekends.
+- **Chats add a thought for the day.** Your agent sends the year, distinct photo dates and optionally your preferred name in one request. Photos and places stay on your Mac. The assistant looks for same-day conversations first, labels broader recollections and leaves gaps when it has no evidence.
+- **Notes change with the pictures.** Your agent writes a sticky note for each group using the scene and any relevant memories. A morning at the beach and an evening over hot pot get different notes, even when they share a daily reflection.
+
+## A letter on the last page
+
+**The same reply includes your year-end letter.** Your assistant draws on the details and changes in mood it remembers. Your agent tucks the letter into the interactive recap. Open the envelope to read it. The letter stays out of videos.
+
+For counts of chats across the year, you can also provide a ChatGPT export for local analysis. Memories and the letter work without an export.
 
 ![A sample map and itinerary](docs/images/map-en.jpg)
 
