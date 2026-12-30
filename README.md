@@ -10,15 +10,13 @@ Pick a year from Apple Photos. A watercolor globe turns from city to city, and y
 
 ## Take it for a spin
 
-**[Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/v1.7.0/downloads/My-Life-on-Earth-Mac.zip)**　·　**[Download the full project for your agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip)**
+**[Download the full project for your agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip)**
 
-**Photos only**　Unzip the app, pick a year and allow Photos access. Use a Mac running macOS 15 or later and photos with dates and locations. You can watch the replay on your phone, too.
-
-**Want memories and a year-end letter too?** Unzip the full project and open it with an agent on your Mac. Once you grant Photos access and sign in to your chat account, one instruction covers the whole project.
+Unzip the project on a Mac running macOS 15 or later. Open the folder in your agent and send the prompt below. Allow Photos access when asked. Sign in to your chat account only if you want memories and a letter.
 
 > Make my 2026 yearbook from Apple Photos. Send the selected dates once to my signed-in ChatGPT account for memories and a year-end letter based on past chats. Write a note for each photo group. Save an interactive replay with annual stats and a landscape video with private notes locally. Do not publish anything.
 
-Change the year or choose another assistant that can consult its chat history. The Mac app alone includes the photo replay and annual stats.
+Change the year or choose another assistant that can consult its chat history. For a photo-only replay with annual stats, tell your agent to skip chats and the letter.
 
 ## Two ways to remember a day
 

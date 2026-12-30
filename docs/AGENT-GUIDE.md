@@ -1,11 +1,5 @@
 # Agent setup and troubleshooting
 
-### Just photos
-
-1. Unzip the Mac app, drag it to Applications and open it. This build is locally signed and **not notarized by Apple**. If blocked, see [Build locally](#build-locally).
-2. Choose the year and grant access to Apple Photos. The replay needs still photos with a date and location. Limited access restricts the selection. iCloud originals may need to download.
-3. Open the generated replay in a browser. Press **Replay** for music, choose a place to jump ahead or switch to **Year in review**. The calendar covers January through December, including days without photos.
-
 ### With an assistant
 
 Unzip the **full project** or run the command below. Open the repository root in a local agent such as Codex on your Mac. You need Python 3.9+ and an agent with local command execution. Online memories also require browser control and an authorized account.
@@ -14,7 +8,9 @@ Unzip the **full project** or run the command below. Open the repository root in
 git clone https://github.com/ruomengd/my-life-on-earth.git
 ```
 
-Copy this into your agent and change the year or assistant name as needed.
+For photos only, ask the agent to run the Skill with Apple Photos and skip conversation access and the letter. Use dated, geotagged photos. If the bundled build is blocked, see [Build locally](#build-locally).
+
+For memories and a letter, copy this into your agent and change the year or assistant name as needed.
 
 > $my-life-on-earth Make my private 2026 yearbook from Apple Photos. I authorize one prompt in my signed-in ChatGPT account with the selected photo dates. Use my available conversation history and memories for short bilingual reflections and one year-end letter. Include the photo statistics and export a landscape video. Keep everything local. Do not publish.
 

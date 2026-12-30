@@ -10,15 +10,13 @@
 
 ## 轮到你的相册了
 
-**[下载 Mac 应用](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/v1.7.0/downloads/My-Life-on-Earth-Mac.zip)**　·　**[下载完整项目，交给你的 Agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip)**
+**[下载完整项目，交给你的 Agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip)**
 
-**只看照片**　解压应用，选年份，允许访问照片。需要 macOS 15 或更新版本，以及带拍摄日期和地点的照片。生成后，手机也能看。
-
-**想把聊天回忆和年末信也放进来？** 解压完整项目，用 Mac 上的 Agent 打开文件夹。确认照片权限、登录聊天账号后，一句话就能让它把这几步一起做完。
+在 Mac（macOS 15 或更新版本）上解压项目，用你的 Agent 打开文件夹，把下面这段话发给它。按提示允许访问照片，想加入聊天回忆时再登录聊天账号。
 
 > 帮我用 Apple 照片做 2026 年回顾。把入选日期一次发给我已登录的 ChatGPT，请它根据过往聊天写回忆和一封年末信。配好每组照片的手记，生成带年度统计的互动版和含私人手记的横屏视频。文件只存本机，不要发布。
 
-年份和聊天助手都可以换。助手需要能查阅自己的历史对话。如果只用 Mac 应用，照片回放和年度统计照样有。
+年份和聊天助手都可以换。助手需要能查阅自己的历史对话。只想用相册？告诉 Agent「只用照片，跳过聊天和年末信」，照样能生成回放和年度统计。
 
 ## 同一天，两种记法
 
