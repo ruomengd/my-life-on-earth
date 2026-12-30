@@ -51,7 +51,7 @@ def start(args):
         with zipfile.ZipFile(ARCHIVE) as z:
             s=z.read('My Life on Earth.app/Contents/Resources/template.html').decode()
         image='data:image/png;base64,'+base64.b64encode((ROOT/'assets/companions.png').read_bytes()).decode()
-        atlas=[['Jan 01',48.86,2.35,1,'Paris','巴黎','FR'],['Jan 02',35.7,139.7,1,'Tokyo','东京','JP']]
+        atlas=[['Jan 01',48.86,2.35,1,'Paris','巴黎','FR'],['Jan 02',35.91,-79.06,1,'Chapel Hill','教堂山','US']]
         a=[[[r[0],[image],'示例','Example',pose,['','']]] for r,pose in zip(atlas,['picnic','night'])]
         write(path,s.replace('__YEAR__',str(year)).replace('POINTS_DATA',encode(atlas)).replace('PHOTO_DATA',encode(a)))
         write(d/'status','demo')

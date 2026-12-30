@@ -6,11 +6,11 @@
 
 Pick a year from Apple Photos. A watercolor globe turns from city to city, and your pictures float into view like postcards. Two bears and a rabbit have already packed.
 
-<p align="center"><img src="docs/images/preview-en.gif" width="760" alt="A sample journey from Tokyo to Sydney with photos floating over the turning globe"></p>
+<p align="center"><img src="docs/images/preview-en.gif" width="760" alt="A sample journey from Chapel Hill to Sydney with photos floating over the turning globe"></p>
 
 ## Take it for a spin
 
-**[Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/v1.7.0/downloads/My-Life-on-Earth-Mac.zip)**　·　**[Download the full project for your agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/tags/v1.7.0.zip)**
+**[Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/v1.7.0/downloads/My-Life-on-Earth-Mac.zip)**　·　**[Download the full project for your agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip)**
 
 **Photos only**　Unzip the app, pick a year and allow Photos access. Use a Mac running macOS 15 or later and photos with dates and locations. You can watch the replay on your phone, too.
 

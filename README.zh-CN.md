@@ -6,11 +6,11 @@
 
 选一年，水彩地球就从一座城市转到下一座。镜头拉近，照片像明信片一样浮出来。两只熊和一只兔子已经收拾好行李了。
 
-<p align="center"><img src="docs/images/preview-zh.gif" width="760" alt="从东京转到悉尼，照片浮在水彩地球上"></p>
+<p align="center"><img src="docs/images/preview-zh.gif" width="760" alt="从教堂山转到悉尼，照片浮在水彩地球上"></p>
 
 ## 轮到你的相册了
 
-**[下载 Mac 应用](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/v1.7.0/downloads/My-Life-on-Earth-Mac.zip)**　·　**[下载完整项目，交给你的 Agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/tags/v1.7.0.zip)**
+**[下载 Mac 应用](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/v1.7.0/downloads/My-Life-on-Earth-Mac.zip)**　·　**[下载完整项目，交给你的 Agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip)**
 
 **只看照片**　解压应用，选年份，允许访问照片。需要 macOS 15 或更新版本，以及带拍摄日期和地点的照片。生成后，手机也能看。
 
