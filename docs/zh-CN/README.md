@@ -1,6 +1,6 @@
 # My Life on Earth
 
-[English](../../#readme)　·　**简体中文**
+[English](https://github.com/ruomengd/my-life-on-earth#my-life-on-earth)　·　**简体中文**
 
 **如果把这一年放在一颗会转的小星球上，会是什么样子？**
 
