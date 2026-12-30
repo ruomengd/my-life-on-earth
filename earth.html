@@ -1,0 +1,354 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="author" content="City data: GeoNames.org CC BY 4.0"><title>My Life on Earth · __YEAR__</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5f2e7;background:#030915;font:14px system-ui;overflow:hidden}canvas{position:absolute;inset:0;touch-action:none;cursor:grab}header,section,footer,aside{position:absolute;left:5vw;pointer-events:none}header{top:6vh}small,aside{font:11px monospace;letter-spacing:2px;color:#96c8db}h1{font:normal clamp(32px,4vw,74px)/1.03 Georgia;margin:16px 0}em{color:#ffcc88}aside{left:auto;right:5vw;top:6vh;text-align:right;line-height:2}section{bottom:24%;max-width:31vw}h2{font:normal clamp(23px,3vw,56px) Georgia;margin:12px 0}p{color:#a2b8ca;line-height:1.75}footer{bottom:5vh;width:90vw;pointer-events:auto}button,select{font:inherit;border:1px solid #435269;color:inherit;background:#091625;border-radius:30px;padding:10px 17px;cursor:pointer}button:disabled{opacity:.35}button:hover{border-color:#ffcc88}#play{background:#ffce90;color:#142030;border:none;min-width:130px}input{width:100%;accent-color:#ffc47b;margin:18px 0 6px;cursor:pointer}nav{display:flex;justify-content:space-between;color:#96abbc;font:11px monospace}#jump{float:right;max-width:36vw}#tag{position:absolute;background:#061425e8;border:1px solid #8f7751;border-radius:6px;padding:6px 10px;pointer-events:none;white-space:nowrap;font-size:12px} @media(max-width:720px){aside{font-size:9px;letter-spacing:0}section{bottom:20%;max-width:90vw}header{top:4vh}p{margin:4px 0;font-size:12px}footer{bottom:3vh}button,select{padding:8px}#play{min-width:98px}h2{margin:6px 0}}
+html,body{height:100%}body{background:radial-gradient(ellipse at 68% 45%,#fffbe3 10%,transparent 58%),linear-gradient(#b6dcd9,#fff0ca 64%,#f7ceaa);color:#50392e}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.95' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
+small,aside,nav,p{color:#795435}small,aside{font:bold 12px Georgia;letter-spacing:2px}h1{font-size:clamp(40px,5.2vw,96px);letter-spacing:-.055em}em{color:#b44e36}h2{font-style:italic}button,select,#tag{background:#fff6df;color:#693f29;border-color:#b68762}#play{background:#aa4534;color:white}input{accent-color:#b14e37}#decor{position:absolute;width:100%;height:100%;pointer-events:none}#prints{position:absolute;left:61%;top:44%;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);pointer-events:none}
+figure{margin:0 -.7vw;background:#fffbef;box-shadow:0 9px 26px #5e321e38,0 1px 4px #68492842;padding:.75vw .75vw 2vw;transform:translateY(70px) scale(.7);opacity:0;transition:opacity .38s,transform .55s cubic-bezier(.22,.76,.28,1.2)}
+figure:before{content:'';position:absolute;top:-7px;left:31%;width:38%;height:21px;background:#f1ce8abf;transform:rotate(-4deg)}
+figure img{display:block;width:min(18vw,34vh);height:min(23vw,45vh);object-fit:contain;background:#f5e9cf}
+.show figure{opacity:1;transform:rotate(-8deg) translateY(4%);transition-delay:.03s}.show figure:nth-child(2){transform:rotate(3deg) translateY(-9%);transition-delay:.32s}.show figure:nth-child(3){transform:rotate(10deg) translateY(6%);transition-delay:.65s}
+@media(max-width:720px){#prints{left:50%;top:42%}figure img{width:28vw;height:37vw}figure{padding:1vw 1vw 4vw}h1{font-size:32px}aside{font-size:9px}}
+body{background:radial-gradient(ellipse at 63% 49%,#82a5b1 0%,transparent 46%),radial-gradient(ellipse at 8% 105%,#c78885,transparent 51%),linear-gradient(156deg,#213557,#46597e 54%,#887994 82%,#d2a892);color:#fff5d9}
+body:after{opacity:.31;mix-blend-mode:soft-light}
+small,aside,nav,p{color:#fff1cd}header,section{text-shadow:0 2px 10px #25325255}
+h1,h2{font-family:'Baskerville',Georgia,serif;font-weight:400}em{color:#ffda8f}
+button,select,#tag{background:#27375991;border-color:#fff0ca80;color:#fff4d4}#play{color:#503843;background:#ffdf9e}input{accent-color:#ffda96}
+figure img{height:auto;max-height:43vh}figure{background:#fff5db;box-shadow:0 12px 32px #17244155}
+#mist{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;opacity:.34;mix-blend-mode:soft-light}
+#decor{overflow:visible}
+@keyframes floaty{50%{transform:translateY(-7px)}}#boat{animation:floaty 7s ease-in-out infinite}
+@media(max-width:720px){#boat{display:none}}
+figure:only-child img{width:min(35vw,55vh);max-height:47vh}figure:only-child{padding:1vw 1vw 2.6vw}.show figure:only-child{transform:rotate(-4deg)}
+@media(max-width:720px){figure:only-child img{width:62vw;max-height:35vh}#flip button{padding:4px 11px}}
+figcaption{font:14px/1.5 "Songti SC",serif;max-width:18vw;text-align:center;color:#584636;margin:9px auto -1vw}figure:only-child figcaption{max-width:32vw}
+@media(max-width:720px){figcaption{font-size:11px;max-width:28vw}figure:only-child figcaption{max-width:58vw}section{bottom:21%}#prints{top:39%}#decor{opacity:.55}#jump{max-width:34vw}footer{bottom:max(3vh,env(safe-area-inset-bottom))}nav{font-size:10px}#flip button{padding:6px 13px}h2{font-size:22px}figure img{max-height:26vh}#play{min-width:86px}}
+#lang{pointer-events:auto;padding:5px 10px;font-size:12px;margin-top:7px}#verse{position:absolute;left:61%;transform:translateX(-50%);bottom:22%;text-align:center;max-width:58vw;width:max-content;pointer-events:none;color:#fff6dc;text-shadow:0 1px 6px #142642;font:italic clamp(16px,1.7vw,28px)/1.5 Baskerville,"Songti SC",serif;background:#233653aa;border-radius:14px;padding:3px 14px}#verse:empty{display:none}#prints{top:41%}figure img,figure:only-child img{max-height:36vh}
+@media(max-width:720px){#verse{bottom:auto;top:55%;left:50%;max-width:92vw;font-size:15px}#prints{top:36%}figure img,figure:only-child img{max-height:29vh}section{bottom:18%}#flip{position:absolute;left:64vw;bottom:0;width:30vw}#flip button{padding:6px 10px}#pageNumber{font-size:12px}#jump{max-width:29vw}#lang{font-size:11px}}
+@media(min-width:721px){#verse{position:static;transform:none;max-width:25vw;width:auto;text-align:left;background:none;padding:0;margin:14px 0;font-size:clamp(17px,1.65vw,26px);line-height:1.55}section{bottom:26%}section h2{max-width:26vw}}@media(max-width:720px){#verse{position:fixed;top:54%;max-width:87vw}section{max-width:60vw}#flip{left:62vw;width:33vw}section h2{font-size:21px}}
+@font-face{font-family:Postcard;src:url(data:font/ttf;base64,KAI_DATA)}
+#verse:not(:empty){border-radius:1px;position:relative;color:#473830;text-shadow:none;font:normal clamp(19px,1.8vw,31px)/1.4 "Bradley Hand",Postcard,cursive;background:repeating-linear-gradient(0deg,#95693c0b 0 1px,transparent 1px 5px),linear-gradient(115deg,#fff0b9,#f6d893);padding:20px 20px 18px;transform:rotate(-4deg);box-shadow:0 6px 10px #131a3344;max-width:23vw;margin:28px 0 18px}
+#verse:not(:empty):before{content:"";position:absolute;left:33%;top:-10px;width:34%;height:21px;background:#fff1cda6;transform:rotate(6deg);box-shadow:0 1px 1px #6541}
+#prints{width:62vw;gap:0;top:42%}
+#prints figure{min-width:0;flex:0 1 auto;padding:9px 9px 19px}
+#prints figure img{display:block;width:auto;height:auto;max-width:100%;max-height:39vh;object-fit:contain;background:transparent}
+#prints figure:only-child img{max-height:44vh;max-width:49vw}
+#prints figure.landscape{flex-basis:30vw}#prints figure.portrait{flex-basis:18vw}
+#prints figure:only-child{flex-basis:auto}
+#prints figure img{margin:auto}
+@media(max-width:720px){#verse:not(:empty){position:fixed;top:53%;left:50%;transform:translateX(-50%) rotate(-3deg);margin:0;max-width:85vw;font-size:17px;padding:10px 14px}
+#prints{width:95vw;top:35%}#prints figure{padding:5px 5px 12px}
+#prints figure.landscape{flex-basis:48vw}#prints figure.portrait{flex-basis:30vw}
+#prints figure img,#prints figure:only-child img{max-height:27vh;max-width:100%}
+#prints figure:only-child{max-width:75vw}
+#verse:not(:empty):before{height:12px;top:-6px}}
+#boat{display:none}
+#friends{position:absolute;pointer-events:none;width:min(25vw,31vh);left:17%;top:43%;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 9px #29233f30);transition:width .65s,top .65s,left .65s}
+body.travelling #friends{width:min(14vw,19vh);left:21%;top:35%}
+body.ending #friends{width:min(17vw,20vh);top:34%}
+@media(max-width:720px){#friends{width:min(48vw,26vh);left:68%;top:66%}body.travelling #friends,body.ending #friends{width:min(25vw,11vh);left:55%;top:10%}}
+@media(min-width:721px) and (min-aspect-ratio:17/10){header h1{font-size:8vh}body.travelling #friends,body.ending #friends{left:33%;top:15%;width:15vh}}
+#friends{aspect-ratio:1/1;background-image:url("assets/companions.png");background-size:200% 200%;background-repeat:no-repeat;background-position:0 0}
+#friends[data-scene=picnic]{background-position:100% 0}
+#friends[data-scene=look]{background-position:0 100%}
+#friends[data-scene=night]{background-position:100% 100%}
+body.travelling #friends{width:min(17vw,22vh)}
+@media(max-width:720px){body.travelling #friends{width:min(27vw,12vh);left:55%;top:10%}}
+@media(prefers-reduced-motion:reduce){#friends{transition:none}}
+html:lang(zh) h1,html:lang(zh) h2{font-family:"Songti SC","STSong",serif;font-style:normal;letter-spacing:.02em}html:lang(zh) h1{font-size:min(4.1vw,6.9vh);line-height:1.25}html:lang(zh) h1 em{font-style:normal}html:lang(zh) small{letter-spacing:1px}
+@media(max-width:720px){html:lang(zh) h1{font-size:min(6.1vw,3.7vh)}html:lang(zh) small{font-size:10px}}
+@media(min-width:721px){#verse:not(:empty){left:0;top:auto;bottom:auto;max-width:22vw}body.travelling #friends{left:24%;top:31%;width:min(15vw,19vh)}}
+@media(max-width:720px){header small{font-size:8px;letter-spacing:1px}body.travelling #friends{top:11.5%;left:56%;width:min(25vw,11vh)}}
+@font-face{font-family:CloudPen;src:url(data:font/ttf;base64,CAVEAT_DATA)}
+header{top:4.4vh;transform:rotate(-4deg)}
+header small,html:lang(zh) header small{font:500 clamp(17px,1.65vw,28px)/1 CloudPen,cursive;color:#ffe6aa;letter-spacing:.1em}
+header h1,html:lang(zh) header h1{font:500 min(6vw,9vh)/.89 CloudPen,cursive;letter-spacing:0;margin:.15em 0 0;text-shadow:0 2px 11px #19244580}
+html:lang(zh) header h1{font:normal min(4vw,6.9vh)/1.12 Postcard,cursive}
+header h1 em{font-style:normal;margin-left:.65em;color:#ffe0a2}
+header:after{content:"";position:absolute;bottom:-.8em;left:.5em;width:94%;height:1.5em;border-top:1px solid #ffe9aeae;border-radius:50%;rotate:-7deg}
+header:before{content:"✧";position:absolute;right:-.12em;bottom:.38em;color:#ffe7ab;font-size:1.55em;text-shadow:0 0 9px #ffd873}
+#music{pointer-events:auto;display:block;margin:6px 0 0 auto;padding:5px 11px;font-size:12px}
+@keyframes ride{0%,100%{translate:0 0;rotate:-1deg}45%{translate:2% -4.4%;rotate:1.1deg}75%{translate:-1% -2%;rotate:.35deg}}
+@keyframes drift{from{translate:-2vw 0}to{translate:2vw -1.5vh}}
+.haze{position:absolute;width:29vw;height:10vh;opacity:.2;background:radial-gradient(ellipse at 28% 70%,#fff4e1 0%,transparent 51%),radial-gradient(ellipse at 53% 58%,#ffe6cf 0%,transparent 52%),radial-gradient(ellipse at 74% 76%,#ffe0df 0%,transparent 42%);filter:blur(5px);pointer-events:none;top:45%;left:-7vw}
+.haze.far{top:57%;left:80vw;opacity:.14}
+@media(prefers-reduced-motion:no-preference){#friends{animation:ride 6.4s ease-in-out infinite}.haze{animation:drift 12s ease-in-out infinite alternate}.haze.far{animation-duration:16s;animation-delay:-8s}}
+@media(max-width:720px){header h1{font-size:9.1vw}html:lang(zh) header h1{font-size:6.4vw}header:before{font-size:14px}#music,#lang{font-size:11px;padding:4px 8px}aside{top:4vh}#jump{max-width:36vw}#friends{max-width:45vw}}
+#regionLabel:not(:empty){font:500 clamp(15px,1.5vw,23px)/1.3 Georgia,"Songti SC",serif;letter-spacing:.04em;color:#fff0bb;text-shadow:0 1px 5px #102034;margin-top:-6px}
+body.travelling #city{overflow-wrap:anywhere;line-height:1.08}
+@media(max-width:720px){#regionLabel:not(:empty){margin-top:0;font-size:14px}body.travelling section{bottom:17%}body.travelling #caption:empty{display:none}body.travelling #city{font-size:clamp(17px,4.6vw,22px)}}
+#regionLabel{max-width:26vw;line-height:1.3;text-wrap:balance}#tag{max-width:80vw;white-space:normal}
+@media(max-width:720px){#regionLabel:not(:empty){max-width:60vw;font-size:13px}}
+#recap{pointer-events:auto;margin-top:6px;padding:5px 11px;font-size:12px}
+#finale{position:absolute;z-index:5;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-1deg);width:min(510px,83vw);max-height:62vh;overflow:auto;padding:clamp(15px,3vw,32px);box-sizing:border-box;background:linear-gradient(120deg,#fff9e6,#f9e7c8);color:#375366;border-radius:5px 12px 6px 10px;box-shadow:0 12px 45px #17284666;text-align:center;font:clamp(17px,2.3vw,24px)/1.3 CloudPen,Postcard,"Kaiti SC",serif;text-shadow:none}
+#finale strong{display:block;color:#a2543c;font-size:1.4em;font-weight:400}
+#finale div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:14px 0;border-block:1px dashed #be976b}
+#finale b{display:block;font:normal 1.45em Georgia;color:#325568}
+#finale small{font:14px/1.5 system-ui;color:#735b4b;letter-spacing:0}
+#finale button{font:inherit;color:#934936;border:1px solid #cb9876;background:transparent;padding:2px 12px;margin-top:9px}
+body.ending section{visibility:hidden}
+@media(max-width:720px){#finale{top:50%;max-height:54vh}body.ending header{visibility:hidden}}
+</style>
+<!-- LICENSE_TEXT
+Coastlines: Natural Earth, 1:50m land. -->
+<script>THREE_LIB</script>
+<svg id="mist"><filter id="wash"><feTurbulence type="fractalNoise" baseFrequency=".008 .017" numOctaves="6"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="4" intercept="-1.5"/><feFuncG type="linear" slope="4" intercept="-1.5"/><feFuncB type="linear" slope="4" intercept="-1.5"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#wash)"/></svg><div class="haze"></div><div class="haze far"></div><canvas id="sky"></canvas><svg id="decor" viewBox="0 0 1200 760" preserveAspectRatio="none">
+<defs><filter id="ink"><feTurbulence baseFrequency=".045" numOctaves="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4"/></filter>
+<path id="spark" d="M0 -13 Q2 -2 10 0 Q2 1 0 14 Q-1 2 -9 0 Q-1 -2 0 -13Z" fill="#ffe6a6" stroke="#fff3c7"/>
+</defs><circle cx="772" cy="15" r="0.6" fill="#ffe7aa" opacity="0.9"/><circle cx="969" cy="43" r="1.5" fill="#ffe7aa" opacity="0.8"/><circle cx="71" cy="313" r="1.1" fill="#ffe7aa" opacity="0.4"/><circle cx="403" cy="524" r="1.6" fill="#ffe7aa" opacity="1.0"/><circle cx="1123" cy="367" r="1.0" fill="#ffe7aa" opacity="0.7"/><circle cx="1193" cy="364" r="0.9" fill="#ffe7aa" opacity="0.4"/><circle cx="943" cy="74" r="0.4" fill="#ffe7aa" opacity="0.7"/><circle cx="1054" cy="130" r="1.3" fill="#ffe7aa" opacity="1.0"/><circle cx="1110" cy="176" r="0.5" fill="#ffe7aa" opacity="0.7"/><circle cx="1011" cy="626" r="1.0" fill="#ffe7aa" opacity="0.6"/><circle cx="97" cy="418" r="1.4" fill="#ffe7aa" opacity="0.6"/><circle cx="936" cy="18" r="1.0" fill="#ffe7aa" opacity="0.5"/><circle cx="1180" cy="358" r="1.6" fill="#ffe7aa" opacity="0.9"/><circle cx="276" cy="224" r="1.6" fill="#ffe7aa" opacity="0.9"/><circle cx="342" cy="646" r="1.1" fill="#ffe7aa" opacity="0.7"/><circle cx="1107" cy="535" r="0.9" fill="#ffe7aa" opacity="0.5"/><circle cx="1013" cy="508" r="0.9" fill="#ffe7aa" opacity="0.8"/><circle cx="226" cy="269" r="0.9" fill="#ffe7aa" opacity="0.9"/><circle cx="1159" cy="624" r="1.5" fill="#ffe7aa" opacity="0.7"/><circle cx="361" cy="639" r="0.7" fill="#ffe7aa" opacity="0.4"/><circle cx="532" cy="605" r="1.4" fill="#ffe7aa" opacity="0.3"/><circle cx="334" cy="33" r="0.7" fill="#ffe7aa" opacity="1.0"/><circle cx="207" cy="418" r="1.2" fill="#ffe7aa" opacity="0.7"/><circle cx="444" cy="565" r="1.3" fill="#ffe7aa" opacity="0.7"/><circle cx="350" cy="74" r="0.4" fill="#ffe7aa" opacity="0.9"/><circle cx="541" cy="76" r="1.3" fill="#ffe7aa" opacity="0.8"/><circle cx="599" cy="29" r="0.9" fill="#ffe7aa" opacity="0.5"/><circle cx="629" cy="2" r="1.5" fill="#ffe7aa" opacity="0.3"/><circle cx="293" cy="349" r="1.6" fill="#ffe7aa" opacity="1.0"/><circle cx="1028" cy="50" r="0.7" fill="#ffe7aa" opacity="0.5"/><circle cx="316" cy="368" r="0.9" fill="#ffe7aa" opacity="0.5"/><circle cx="1193" cy="402" r="1.0" fill="#ffe7aa" opacity="0.4"/><circle cx="1110" cy="46" r="0.4" fill="#ffe7aa" opacity="0.6"/><circle cx="1151" cy="610" r="0.4" fill="#ffe7aa" opacity="0.8"/><circle cx="1023" cy="59" r="1.4" fill="#ffe7aa" opacity="0.9"/><circle cx="365" cy="404" r="1.4" fill="#ffe7aa" opacity="0.9"/><circle cx="331" cy="395" r="1.3" fill="#ffe7aa" opacity="0.7"/><circle cx="1105" cy="550" r="0.6" fill="#ffe7aa" opacity="0.4"/><circle cx="917" cy="67" r="1.1" fill="#ffe7aa" opacity="0.9"/><circle cx="371" cy="135" r="1.0" fill="#ffe7aa" opacity="0.5"/><circle cx="331" cy="433" r="1.3" fill="#ffe7aa" opacity="0.5"/><circle cx="974" cy="48" r="1.0" fill="#ffe7aa" opacity="0.8"/><circle cx="511" cy="41" r="1.1" fill="#ffe7aa" opacity="0.5"/><circle cx="1050" cy="279" r="1.6" fill="#ffe7aa" opacity="0.7"/><circle cx="995" cy="579" r="0.9" fill="#ffe7aa" opacity="0.4"/><circle cx="1177" cy="160" r="1.0" fill="#ffe7aa" opacity="0.9"/><circle cx="541" cy="16" r="0.8" fill="#ffe7aa" opacity="0.6"/><circle cx="538" cy="16" r="0.4" fill="#ffe7aa" opacity="0.7"/><circle cx="1118" cy="450" r="1.0" fill="#ffe7aa" opacity="0.5"/><circle cx="1117" cy="61" r="1.0" fill="#ffe7aa" opacity="0.7"/><circle cx="459" cy="611" r="1.4" fill="#ffe7aa" opacity="0.7"/><circle cx="1085" cy="35" r="0.5" fill="#ffe7aa" opacity="0.4"/><circle cx="1189" cy="542" r="0.7" fill="#ffe7aa" opacity="0.8"/><circle cx="1019" cy="120" r="1.2" fill="#ffe7aa" opacity="0.7"/><circle cx="51" cy="234" r="0.8" fill="#ffe7aa" opacity="0.5"/><circle cx="241" cy="409" r="1.4" fill="#ffe7aa" opacity="1.0"/><circle cx="640" cy="23" r="1.2" fill="#ffe7aa" opacity="0.7"/><circle cx="1182" cy="586" r="0.6" fill="#ffe7aa" opacity="0.9"/><circle cx="1121" cy="169" r="1.1" fill="#ffe7aa" opacity="0.9"/><circle cx="1110" cy="645" r="1.1" fill="#ffe7aa" opacity="0.6"/><circle cx="86" cy="227" r="0.4" fill="#ffe7aa" opacity="0.6"/><circle cx="1096" cy="442" r="1.0" fill="#ffe7aa" opacity="1.0"/><circle cx="178" cy="350" r="1.0" fill="#ffe7aa" opacity="0.7"/><circle cx="51" cy="349" r="0.6" fill="#ffe7aa" opacity="0.5"/><circle cx="493" cy="632" r="0.8" fill="#ffe7aa" opacity="0.8"/><circle cx="375" cy="350" r="0.6" fill="#ffe7aa" opacity="0.4"/><circle cx="1107" cy="239" r="1.2" fill="#ffe7aa" opacity="0.5"/><circle cx="1181" cy="79" r="0.7" fill="#ffe7aa" opacity="0.5"/><circle cx="986" cy="646" r="1.6" fill="#ffe7aa" opacity="0.7"/><circle cx="1177" cy="24" r="1.2" fill="#ffe7aa" opacity="0.9"/><circle cx="508" cy="22" r="0.5" fill="#ffe7aa" opacity="0.5"/><circle cx="209" cy="418" r="0.9" fill="#ffe7aa" opacity="0.8"/><circle cx="1072" cy="521" r="1.6" fill="#ffe7aa" opacity="0.6"/><circle cx="391" cy="237" r="0.8" fill="#ffe7aa" opacity="0.5"/><circle cx="1052" cy="494" r="1.3" fill="#ffe7aa" opacity="0.4"/><circle cx="1154" cy="635" r="1.6" fill="#ffe7aa" opacity="0.4"/><circle cx="1181" cy="73" r="0.8" fill="#ffe7aa" opacity="0.6"/><circle cx="1108" cy="555" r="0.5" fill="#ffe7aa" opacity="0.9"/><circle cx="128" cy="404" r="0.5" fill="#ffe7aa" opacity="0.4"/><circle cx="1077" cy="256" r="1.0" fill="#ffe7aa" opacity="0.6"/><circle cx="376" cy="554" r="1.3" fill="#ffe7aa" opacity="0.4"/><circle cx="1074" cy="243" r="1.6" fill="#ffe7aa" opacity="0.5"/><circle cx="2" cy="301" r="0.4" fill="#ffe7aa" opacity="0.7"/><circle cx="1170" cy="282" r="0.9" fill="#ffe7aa" opacity="1.0"/><circle cx="1151" cy="178" r="1.2" fill="#ffe7aa" opacity="0.6"/><circle cx="148" cy="313" r="0.7" fill="#ffe7aa" opacity="0.9"/><circle cx="279" cy="377" r="1.2" fill="#ffe7aa" opacity="0.6"/><circle cx="273" cy="415" r="1.2" fill="#ffe7aa" opacity="0.6"/><circle cx="107" cy="215" r="1.1" fill="#ffe7aa" opacity="0.3"/><circle cx="1133" cy="69" r="1.4" fill="#ffe7aa" opacity="0.7"/><circle cx="49" cy="255" r="0.9" fill="#ffe7aa" opacity="0.8"/><circle cx="1069" cy="311" r="1.6" fill="#ffe7aa" opacity="0.4"/><circle cx="621" cy="26" r="1.0" fill="#ffe7aa" opacity="0.8"/><circle cx="1164" cy="276" r="0.5" fill="#ffe7aa" opacity="0.5"/><circle cx="1006" cy="627" r="1.5" fill="#ffe7aa" opacity="0.7"/><circle cx="773" cy="14" r="0.6" fill="#ffe7aa" opacity="0.6"/><circle cx="398" cy="177" r="1.2" fill="#ffe7aa" opacity="0.5"/><circle cx="1078" cy="348" r="0.8" fill="#ffe7aa" opacity="0.4"/><circle cx="341" cy="463" r="0.6" fill="#ffe7aa" opacity="0.7"/><circle cx="643" cy="2" r="0.7" fill="#ffe7aa" opacity="0.6"/><circle cx="767" cy="19" r="1.6" fill="#ffe7aa" opacity="0.8"/><circle cx="506" cy="68" r="1.3" fill="#ffe7aa" opacity="0.8"/><circle cx="1109" cy="494" r="1.6" fill="#ffe7aa" opacity="0.5"/><circle cx="1099" cy="555" r="0.9" fill="#ffe7aa" opacity="0.8"/><circle cx="1090" cy="533" r="1.4" fill="#ffe7aa" opacity="0.4"/><circle cx="1045" cy="509" r="1.1" fill="#ffe7aa" opacity="0.5"/><circle cx="996" cy="130" r="0.7" fill="#ffe7aa" opacity="0.4"/><circle cx="18" cy="413" r="1.4" fill="#ffe7aa" opacity="0.8"/><circle cx="556" cy="627" r="0.9" fill="#ffe7aa" opacity="1.0"/><circle cx="274" cy="295" r="1.2" fill="#ffe7aa" opacity="0.6"/><circle cx="1110" cy="172" r="0.9" fill="#ffe7aa" opacity="0.3"/><circle cx="391" cy="164" r="1.5" fill="#ffe7aa" opacity="0.4"/><circle cx="313" cy="373" r="0.8" fill="#ffe7aa" opacity="0.4"/><circle cx="372" cy="285" r="1.3" fill="#ffe7aa" opacity="0.5"/><circle cx="1093" cy="14" r="1.1" fill="#ffe7aa" opacity="0.4"/><circle cx="140" cy="388" r="1.5" fill="#ffe7aa" opacity="0.5"/><circle cx="423" cy="476" r="0.8" fill="#ffe7aa" opacity="0.5"/><circle cx="470" cy="59" r="1.1" fill="#ffe7aa" opacity="0.4"/><circle cx="1083" cy="319" r="0.4" fill="#ffe7aa" opacity="0.9"/><circle cx="656" cy="26" r="1.2" fill="#ffe7aa" opacity="0.8"/><circle cx="1159" cy="441" r="0.5" fill="#ffe7aa" opacity="0.4"/><circle cx="511" cy="97" r="1.0" fill="#ffe7aa" opacity="0.6"/><circle cx="389" cy="237" r="0.8" fill="#ffe7aa" opacity="0.5"/><circle cx="960" cy="642" r="1.3" fill="#ffe7aa" opacity="0.8"/><circle cx="505" cy="28" r="1.4" fill="#ffe7aa" opacity="0.4"/><circle cx="1099" cy="233" r="0.9" fill="#ffe7aa" opacity="1.0"/><circle cx="201" cy="337" r="0.8" fill="#ffe7aa" opacity="0.6"/><circle cx="1194" cy="279" r="1.6" fill="#ffe7aa" opacity="0.8"/><circle cx="449" cy="120" r="0.5" fill="#ffe7aa" opacity="0.3"/><circle cx="229" cy="395" r="0.5" fill="#ffe7aa" opacity="0.6"/><circle cx="1103" cy="187" r="1.0" fill="#ffe7aa" opacity="0.7"/><circle cx="687" cy="7" r="0.6" fill="#ffe7aa" opacity="0.9"/><circle cx="397" cy="475" r="1.3" fill="#ffe7aa" opacity="0.5"/><circle cx="1076" cy="561" r="0.7" fill="#ffe7aa" opacity="0.7"/><circle cx="1109" cy="513" r="0.6" fill="#ffe7aa" opacity="0.4"/><g filter="url(#ink)">
+<path d="M1048 123 Q1015 193 1095 196 C1037 249 976 154 1048 123" fill="#ffda8b" stroke="#ffeabc" stroke-width="2"/>
+<path d="M25 364 Q130 410 230 325 T430 255" stroke="#ffe7ae" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="2" fill="none"/>
+<g id="boat"><g transform="translate(249 296) rotate(-12)" stroke="#514758" stroke-linejoin="round" stroke-width="1.5">
+<path d="M-83 -10 L-39 34 L43 34 L88 -14 L0 6Z" fill="#ffdfa2"/>
+<path d="M-47 0 L0 -58 L51 -5 L0 6Z" fill="#fff3cf"/><path d="M0 -58 L0 6 L50 -5Z" fill="#e6ac85"/>
+<path d="M-39 34L0 6L43 34Z" fill="#ffedba"/>
+<path d="M0 -58L0 -88 L-31 -79 L0 -72" fill="#e98a71"/></g></g>
+</g><use href="#spark" transform="translate(96 280) scale(0.7)"/><use href="#spark" transform="translate(374 130) scale(1)"/><use href="#spark" transform="translate(1128 330) scale(0.8)"/><use href="#spark" transform="translate(1020 565) scale(1)"/><use href="#spark" transform="translate(344 394) scale(0.65)"/><use href="#spark" transform="translate(149 407) scale(0.5)"/><use href="#spark" transform="translate(964 74) scale(0.6)"/><use href="#spark" transform="translate(1090 247) scale(0.45)"/></svg><div id="friends" aria-hidden="true"></div><div id="prints"></div>
+<header><small>✧  __YEAR__  ✧</small><h1>My Life<br><em>on Earth</em></h1></header>
+<aside><div id="stats"></div><button id="lang"></button><button id="music"></button><br><button id="recap"></button></aside><article hidden id="finale"></article><audio id="score" loop preload="none" src="data:audio/mpeg;base64,MUSIC_DATA"></audio><section><small id="dateLabel"></small><h2 id="city"></h2><div id="regionLabel"></div><div id="verse"></div><p id="caption"></p><div id="flip" hidden style="pointer-events:auto"><button id="prevDay">‹</button> <span id="pageNumber"></span> <button id="nextDay">›</button></div></section><div id="tag" hidden></div>
+<footer><select id="jump" aria-label="选择一站"><option disabled>选择一站</option></select><button id="play">▶ 回放全年</button> <button id="home">全年</button> <button id="speed">1×</button><input id="line" type="range" min="0" step="1" aria-label="按拍摄顺序浏览"><nav id="ticks"></nav></footer>
+<script>
+let zh=(navigator.language||'en').startsWith('zh');
+try{const pref=localStorage.getItem('earth-language');if(pref)zh=pref==='zh'}catch{}
+const requestedLanguage=new URLSearchParams(location.hash.slice(1)).get('lang');
+if(requestedLanguage)zh=requestedLanguage==='zh';
+const switcher=document.getElementById('lang');
+const placeName=i=>rows[i][zh?5:4];
+const regionNames=['en','zh-Hans'].map(locale=>new Intl.DisplayNames([locale],{type:'region'}));
+function regionName(i){
+ const code=rows[i][6];
+ if(!code||code==='ZZ')return '';
+ const country=regionNames[zh?1:0].of(code);
+ return country===placeName(i)?'':country
+}
+function detail(i,j){
+ const area=album[i][j]?.[5]?.[zh?1:0]||'';
+ return [area,regionName(i)].filter(Boolean).join(' · ')
+}
+function destination(i,j=0){
+ return [placeName(i),detail(i,j)].filter(Boolean).join(' · ')
+
+}
+const track=document.getElementById('score'),musicButton=document.getElementById('music');
+let audible=true,requested=false;
+try{audible=localStorage.getItem('earth-score')!=='off'}catch{}
+track.volume=.38;
+function musicLabel(){
+ musicButton.textContent=audible?(zh?'♫ 音乐开':'♫ Music on'):(zh?'♪ 音乐关':'♪ Music off');
+ musicButton.setAttribute('aria-pressed',String(audible));
+}
+function syncMusic(){
+ const want=playing&&audible&&!document.hidden;
+ if(want===requested)return;
+ requested=want;
+ if(!want){track.pause();return}
+ track.play().catch(e=>{if(e.name!=='AbortError'){requested=false;audible=false;musicLabel()}});
+}
+musicButton.onclick=()=>{audible=!audible;try{localStorage.setItem('earth-score',audible?'on':'off')}catch{}musicLabel();syncMusic()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;update()}});
+
+const prettyDate=date=>zh?stamp(dayNo(date)):date;
+function yearFacts(rows,album,pts){
+ const cities=new Map(),countries=new Set(),days=new Set();
+ let km=0,longest=0,leg=0;
+ rows.forEach((r,i)=>{
+  const key=JSON.stringify([r[4],r[6]]);
+  if(r[6])countries.add(r[6]);
+  if(!cities.has(key))cities.set(key,{i,count:0});
+  cities.get(key).count++;
+  album[i].forEach(([d])=>days.add(d));
+  if(i){
+   const distance=6371.0088*pts[i-1].angleTo(pts[i]);
+   km+=distance;
+   if(distance>longest){longest=distance;leg=i}
+  }
+ });
+ return {km,leg,days:days.size,cities:cities.size,countries:countries.size,frequent:[...cities.values()].sort((a,b)=>b.count-a.count)[0]};
+}
+const card=document.getElementById('finale'),recapButton=document.getElementById('recap');
+let miles=false,facts,reflections=new Map(),badFile=false;
+function parseNotes(raw,year){
+ const list=JSON.parse(raw);
+ if(!Array.isArray(list)||!list.length||list.length>366)throw Error();
+ const result=new Map();
+ for(const item of list){
+  const {date,zh,en}=item;
+  if(typeof date!=='string'||!date.startsWith(year+'-')||new Date(date).toISOString().slice(0,10)!==date||result.has(date))throw Error();
+  if([zh,en].some(v=>typeof v!=='string'||!v.trim()||v.length>180))throw Error();
+  result.set(date,[zh.trim(),en.trim()]);
+ }
+ return new Map([...result].sort(([a],[b])=>a.localeCompare(b)));
+}
+const notePicker=document.createElement('input');
+notePicker.type='file';notePicker.accept='.json';
+notePicker.onchange=async()=>{
+ const file=notePicker.files[0];if(!file)return;
+ try{
+  if(file.size>1048576)throw Error();
+  reflections=parseNotes(await file.text(),'__YEAR__');badFile=false;
+ }catch{badFile=true}
+ notePicker.value='';update();
+};
+function showYear(){
+ facts??=yearFacts(rows,album,pts);
+ const {km,leg,days,cities,countries,frequent}=facts;
+ const number=n=>Math.round(n).toLocaleString(zh?'zh-CN':'en-US');
+ card.replaceChildren();
+ function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+ add(card,'strong',zh?'✧ __YEAR__ · 把这一年折起来 ✧':'✧ __YEAR__ · A year in your pocket ✧');
+ const grid=add(card,'div','');
+ const labels=zh?[miles?'英里（约）':'公里（约）','座城市','个国家和地区','个有记录的日子']:[(miles?'mi':'km')+' · estimated',cities===1?'city':'cities','countries & regions',days===1?'day in the book':'days in the book'];
+ [km*(miles?0.621371192:1),cities,countries,days].forEach((v,i)=>{
+  const box=add(grid,'span','');add(box,'b',number(v));add(box,'small',labels[i]);
+ });
+ if(leg)add(card,'span',(zh?'最长的一笔，画在':'The longest line went from ')+placeName(leg-1)+(zh?'和':' to ')+placeName(leg)+(zh?'之间。':'.'));
+ if(frequent.count>1){
+  add(card,'br','');add(card,'span',zh?'翻着翻着，'+placeName(frequent.i)+'出现了 '+frequent.count+' 次。':placeName(frequent.i)+' turned up '+frequent.count+' times in these pages.');
+ }else if(!leg)add(card,'span',zh?'这一年的故事，都装在了'+placeName(0)+'。':'A whole year tucked into '+placeName(0)+'.');
+ add(card,'br','');
+ add(card,'button',zh?(miles?'换成公里':'换成英里'):(miles?'Show km':'Show miles')).onclick=()=>{miles=!miles;showYear()};
+ if(location.protocol==='file:'){
+  add(card,'button',reflections.size?(zh?'移除手记':'Clear notes'):(zh?'导入手记':'Import notes')).onclick=()=>{
+   if(reflections.size){reflections.clear();badFile=false;update()}else notePicker.click();
+  };
+  if(badFile)add(card,'strong',zh?'请选择 __YEAR__ 年的双语手记 JSON 文件。':'Choose a bilingual notes JSON file for __YEAR__.');
+  for(const [key,pair] of reflections){
+   add(card,'br','');add(card,'small',key);add(card,'br','');add(card,'span',pair[zh?0:1]);
+  }
+ }
+}
+recapButton.onclick=()=>{seek(last);overview=true;bookend=2;update()};
+function localize(){
+ recapButton.textContent=zh?'年末小结':'Year in review';
+ document.documentElement.lang=zh?'zh-CN':'en';
+ switcher.textContent=zh?'切换语言':'Language';
+ document.title=(zh?'我在地球上的日子':'My Life on Earth')+' · __YEAR__';
+ document.querySelector('header small').textContent='✧  __YEAR__  ✧';
+ document.querySelector('h1').innerHTML=zh?'我在地球上<br><em>的日子</em>':'My Life<br><em>on Earth</em>';
+ rows.forEach((r,i)=>jump.options[i+1].text=prettyDate(album[i][0][0])+' · '+destination(i));musicLabel();
+ ticks.replaceChildren(...(zh?['1月1日','3月','5月','7月','9月','11月','12月31日']:['Jan 01','Mar','May','Jul','Sep','Nov','Dec 31']).map(v=>{let node=document.createElement('span');node.textContent=v;return node}));
+ prevDay.ariaLabel=zh?'上一页':'Previous page';nextDay.ariaLabel=zh?'下一页':'Next page';
+ speed.ariaLabel=zh?'播放速度':'Playback speed';
+ home.textContent=zh?'全年':'Year';jump.options[0].text=zh?'选择一站':'Places';
+ jump.ariaLabel=jump.options[0].text;line.ariaLabel=zh?'日期':'Date';
+ stats.innerHTML=rows.length+(zh?' 站':' STOPS')
+}
+switcher.onclick=()=>{zh=!zh;try{localStorage.setItem('earth-language',zh?'zh':'en')}catch{}localize();update()}
+const album=PHOTO_DATA;const rows=POINTS_DATA,T=THREE,R=new T.WebGLRenderer({canvas:sky,antialias:true,alpha:true}),scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.01,100),globe=new T.Group(),V=T.Vector3;
+scene.add(globe);cam.position.z=3.65;
+function resize(){let w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h);cam.aspect=w/h;cam.setViewOffset(w,h,w>720?-w*.106:0,h*.05,w,h);cam.updateProjectionMatrix();globe.scale.setScalar(w>720?Math.min(.93,w/h*.78):Math.min(.7,w/h*1.02))}
+resize();onresize=resize;
+let map=new T.TextureLoader().load('data:image/png;base64,coast.png',t=>{
+let c=document.createElement('canvas');c.width=c.height=1;let ctx=c.getContext('2d');ctx.drawImage(t.image,2048,1024,1,1,0,0,1,1);earth.uniforms.ocean.value=ctx.getImageData(0,0,1,1).data[0]/255})
+let vert='varying vec3 n; varying vec2 v; void main(){v=uv;n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+let earth=new T.ShaderMaterial({uniforms:{m:{value:map},ocean:{value:1}},vertexShader:vert,fragmentShader:`
+varying vec3 n;varying vec2 v;uniform sampler2D m;uniform float ocean;
+float hash(vec2 p){return fract(sin(dot(p,vec2(41.31,79.37)))*12345.67);}
+float paint(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
+void main(){float a=abs(texture2D(m,v).r-ocean);float h=.23*paint(v*vec2(150.,75.));
+vec2 p=v*vec2(72.,36.);
+float w=paint(p)*.45+paint(p*3.)*.28+paint(p*9.)*.17+paint(p*39.)*.1;
+vec3 sea=mix(vec3(.12,.29,.51),vec3(.53,.81,.84),w);
+vec3 land=mix(vec3(.42,.64,.51),vec3(1.,.88,.56),w+h*.6);
+vec3 col=mix(sea,land,a)+.055*(hash(gl_FragCoord.xy)-.5);
+float shade=dot(n,normalize(vec3(-.52,.7,.65)));
+col=col*(.89+.13*shade)+vec3(.075,.042,.018)+.14*pow(1.-max(0.,n.z),3.);
+col=mix(col,vec3(1.,.94,.73),.58*smoothstep(.1,.7,fwidth(a)));
+gl_FragColor=vec4(col,1.);}`})
+globe.add(new T.Mesh(new T.SphereGeometry(1,192,128),earth))
+const rad=Math.PI/180,pts=rows.map(([,a,b])=>new V().setFromSphericalCoords(1,(90-a)*rad,(90+b)*rad)),last=rows.length-1;
+function arc(a,b,f){let u=a.angleTo(b);return u<1e-6?a.clone():a.clone().multiplyScalar(Math.sin((1-f)*u)).addScaledVector(b,Math.sin(f*u)).divideScalar(Math.sin(u))}
+let legs=[],dots=[],gold=new T.LineDashedMaterial({dashSize:.033,gapSize:.014,color:0xfff2aa,transparent:true,opacity:1});
+function dot(r,color){let m=new T.Mesh(new T.SphereGeometry(r,16,12),new T.MeshBasicMaterial({color}));globe.add(m);return m}
+pts.forEach((b,i)=>{let d=dot(.012,0xf4764e);dots.push(d);d.position.copy(b).multiplyScalar(1.006);jump.add(new Option(album[i][0][0]+'  ·  '+rows[i][4],i));if(!i)return;
+let a=pts[i-1],path=Array.from({length:121},(_,j)=>arc(a,b,j/120).multiplyScalar(1.004+.102*a.angleTo(b)*Math.sin(Math.PI*j/120)));
+let l=new T.Line(new T.BufferGeometry().setFromPoints(path),gold);l.computeLineDistances();legs.push(l);globe.add(l)})
+let cursor=dot(.019,0xfffdeb),pos=last,playing=false,overview=true,rate=1,follow=true,drag=null,previous=0;
+stats.innerHTML=rows.reduce((s,r)=>s+r[3],0).toLocaleString()+' PHOTOS<br>'+rows.length+' STOPS';
+const jan=Date.UTC(__YEAR__,0,1),end=(Date.UTC(__YEAR__,11,31)-jan)/86400000;
+function dayNo(date){return (Date.parse(date+' __YEAR__ 00:00 UTC')-jan)/86400000}
+function stamp(d){if(zh){let a=new Date(jan+d*86400000);return (a.getUTCMonth()+1)+'月'+a.getUTCDate()+'日'}return new Date(jan+d*86400000).toLocaleDateString('en-US',{month:'short',day:'2-digit',timeZone:'UTC'}).toUpperCase()}
+let calendarDay=null,bookend=0;
+line.max=end;line.value=0;
+for(let name of ['Jan 01','Mar','May','Jul','Sep','Nov','Dec 31'])ticks.appendChild(document.createElement('span')).textContent=name;
+function orient(v){return new T.Quaternion().setFromEuler(new T.Euler(Math.asin(v.y),-Math.atan2(v.x,v.z),0,'XYZ'))}
+const center=pts[Math.floor(last/2)];globe.quaternion.copy(orient(center))
+
+let shown='',activeDay=0;
+const timings=album.map(pages=>{
+ let offsets=[],time=.85;
+ for(let [date,photos] of pages){offsets.push(time);time+=photos.length?2.6+.54*photos.length:1.1}
+ return {offsets,leave:time,duration:time+2.25}
+});
+function turnPage(delta){
+ let i=Math.floor(pos),j=activeDay+delta,t=timings[i];
+ if(j>=0&&j<t.offsets.length)seek(i+(t.offsets[j]+.2)/t.duration)
+}
+prevDay.onclick=()=>turnPage(-1);nextDay.onclick=()=>turnPage(1);
+const notes=album.map((pages,i)=>pages.map(([date,photos,cn,en],j)=>{
+ if(!photos.length)return ['',''];
+ const lines=[
+ ['它看起来比我更熟悉这里。','它大概不记得我了。可我的这一年里，有它一页。','The cat may have forgotten me. I saved it a page anyway.'],
+ ['天黑以后，桥只剩下一串灯。','白天负责过河，晚上兼职做项链。','A bridge by day. A necklace after dark.'],
+ ['照片拍完，可以开动了。','这顿饭，先请相机吃了第一口。','The camera got the first bite.'],
+ ['这位旅客自带一身绒毛。','这么小一位旅客，行李倒不少。带了一身绒毛。','A tiny traveller with a whole coat of fluff.'],
+ ['这么多人，刚好在同一帧里。','那一秒，大家刚好都在。还好按下了快门。','For one second, everyone was here. Good thing there’s a photo.'],
+ ['今天的天空用了两层颜料。','太阳快下班了，还忙着给云朵上色。','Almost time to clock out. The sun is still painting clouds.'],
+ ['云在水面又走了一遍。','云走得慢，水里还有一朵在等它。','One cloud lingered. Another waited in the water.'],
+ ['从这一岸，到那一岸。','两岸隔着一条河，走走也就到了。','Two banks, a river, and a little walk.'],
+ ['天黑了，相机还醒着。','天黑了。还想把这几盏灯一起带回去。','It got dark. I wanted to take a few lights home.']
+ ];
+ const match=lines.find(x=>x[0]===cn);
+ if(match)return match.slice(1);
+ if(j===0&&rows.slice(0,i).some(r=>r[4]===rows[i][4])&&rows.slice(0,i).filter(r=>r[4]===rows[i][4]).length===1)return ['绕了一个圈，又见面了。','A little detour around the world, and here we are again.'];
+ return [cn,en];
+}));
+function update(){
+ syncMusic();
+ document.body.classList.toggle("travelling",!overview);document.body.classList.toggle("ending",overview&&bookend===2);
+
+card.hidden=!(overview&&bookend===2);
+
+if(!card.hidden)showYear();
+let i=Math.floor(pos),r=rows[i],t=timings[i],elapsed=(pos-i)*t.duration;
+let f=T.MathUtils.smoothstep(elapsed,t.leave+.68,t.duration);
+let j=activeDay=Math.max(0,t.offsets.findLastIndex(x=>x<=elapsed)),[date,photos]=album[i][j];
+let show=photos.length>0&&!overview&&follow&&elapsed<(t.offsets[j+1]||t.leave)-.32&&(!playing||elapsed>=t.offsets[j]);
+flip.hidden=overview||album[i].length<2||elapsed>t.leave;
+prevDay.disabled=j===0;nextDay.disabled=j===album[i].length-1;pageNumber.textContent=' '+(j+1)+' / '+album[i].length+' ';
+if(show&&shown!==i+':'+j){shown=i+':'+j;prints.classList.remove('show');prints.replaceChildren(...photos.map(url=>{let fig=document.createElement('figure'),img=new Image();img.onload=()=>{fig.className=img.naturalWidth>img.naturalHeight?"landscape":"portrait"};img.src=url;fig.append(img);return fig}));prints.offsetWidth}
+const pose=overview?(bookend===2?'night':'wave'):(album[i][j][4]||'look');
+const companions=document.getElementById('friends');
+if(companions.dataset.scene!==pose)companions.dataset.scene=pose;
+prints.classList.toggle('show',show);verse.textContent=show?((reflections.size&&reflections.get(new Date(Date.UTC(__YEAR__,0,1+dayNo(date))).toISOString().slice(0,10)))||notes[i][j])[zh?0:1]:overview&&bookend===2?(zh?'地球又绕了太阳一圈。翻到最后，还是有几页想再看一遍。':'One more lap around the sun. A few pages I’d like to turn back to.') : '';
+line.value=calendarDay??(overview?(bookend===2?end:0):dayNo(date));jump.selectedIndex=overview?0:i+1;
+legs.forEach((l,k)=>l.geometry.setDrawRange(0,k<i?121:k===i?1+Math.floor(f*120):0));dots.forEach((d,k)=>d.visible=k<=i);
+cursor.visible=!overview;cursor.position.copy(i===last?pts[i]:arc(pts[i],pts[i+1],f)).multiplyScalar(1.008+(i===last?0:.102*pts[i].angleTo(pts[i+1])*Math.sin(Math.PI*f)))
+dateLabel.textContent=overview?(zh?'1月1日 — 12月31日':'JAN 01 — DEC 31'):calendarDay===null?prettyDate(date).toUpperCase():stamp(calendarDay);
+city.textContent=overview?(zh?'__YEAR__年':'__YEAR__'):placeName(i);
+document.getElementById('regionLabel').textContent=overview?'':detail(i,j);
+caption.textContent=overview?'':calendarDay!==null&&calendarDay!==dayNo(date)?(zh?'最近的一页 · ':'Nearest page · ')+prettyDate(date):'';
+play.textContent=playing?(zh?'Ⅱ 暂停':'Ⅱ Pause'):overview?(zh?'▶ 回放全年':'▶ Replay'):(zh?'▶ 继续':'▶ Resume')
+}
+function seek(x){calendarDay=null;bookend=0;pos=x;playing=false;overview=false;follow=true;update()}
+line.oninput=()=>{let target=+line.value,distance=Infinity,x=0;
+album.forEach((pages,i)=>pages.forEach(([date],j)=>{let dist=Math.abs(dayNo(date)-target);if(dist<distance){distance=dist;x=i+(timings[i].offsets[j]+.1)/timings[i].duration}}));seek(x);calendarDay=target;update()};jump.onchange=()=>seek(+jump.value);
+play.onclick=()=>{calendarDay=null;bookend=0;if(overview){pos=0;shown=-1;if(track.readyState)track.currentTime=0;}if(!follow)pos=Math.floor(pos);playing=!playing;overview=false;follow=true;update()}
+home.onclick=()=>{seek(last);overview=true;cam.position.z=3.65;update()}
+speed.onclick=()=>{rate=rate===1?2:rate===2?4:1;speed.textContent=rate+'×'}
+sky.onpointerdown=e=>{sky.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];follow=playing=false;update()}
+sky.onpointerup=sky.onpointercancel=()=>drag=null
+sky.onpointermove=e=>{if(!drag)return;globe.quaternion.premultiply(new T.Quaternion().setFromEuler(new T.Euler((e.clientY-drag[1])*.005,(e.clientX-drag[0])*.005,0)));drag=[e.clientX,e.clientY]}
+sky.onwheel=e=>{follow=playing=false;update();cam.position.z=T.MathUtils.clamp(cam.position.z*Math.exp(e.deltaY*.001),1.15,7)}
+function frame(t){let dt=Math.min(.08,(t-previous)/1000);previous=t;
+if(playing){pos+=dt*rate/timings[Math.floor(pos)].duration;if(pos>=last+1){pos=last;playing=false;overview=true;bookend=2}update()}
+if(follow){let target=overview?3.65:pos%1*timings[Math.floor(pos)].duration<timings[Math.floor(pos)].leave?(album[Math.floor(pos)][0][1].length?2.18:2.85):3.65;cam.position.z+=(target-cam.position.z)*(1-Math.exp(-dt*4*rate))}
+if(follow)globe.quaternion.slerp(orient(overview?center:cursor.position.clone().normalize()),1-Math.exp(-dt*7*rate))
+R.render(scene,cam);let v=cursor.position.clone().applyMatrix4(globe.matrixWorld);tag.hidden=follow||overview||(playing&&pos%1>.32)||v.z<globe.scale.x**2/cam.position.z;
+if(!tag.hidden){v.project(cam);tag.style.left=(v.x+1)*innerWidth/2+12+'px';tag.style.top=(1-v.y)*innerHeight/2-30+'px';tag.textContent=destination(Math.floor(pos),activeDay);tag.style.left=Math.max(8,Math.min(innerWidth-tag.offsetWidth-8,(v.x+1)*innerWidth/2+12))+"px"}
+requestAnimationFrame(frame)}
+localize();update();
+let start=rows.findIndex(r=>r[4]===decodeURIComponent(location.hash.slice(1)));
+if(start>=0)seek(start);
+frame(0)
+</script>

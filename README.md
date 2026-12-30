@@ -1,2 +1,73 @@
-# my-life-on-earth
-Turn a year of Apple Photos into a watercolor journey around a 3D globe. Made for Mac, with English and Chinese playback.
+# My Life on Earth · 我在地球上的日子
+
+A personal photo yearbook on a watercolor globe. Choose a year, then follow two bears and a rabbit through the places in your Photos library.
+
+**[下载 Mac 版 · Download for Mac](https://github.com/ruomengd/my-life-on-earth/raw/refs/heads/main/downloads/My-Life-on-Earth-Mac.zip)** · v1.0.0 · macOS 15+ · Apple silicon & Intel
+
+解压后把应用拖到「应用程序」，打开后选择年份，授权访问照片并生成。无需安装开发工具。需要含日期和定位的照片，iCloud 原片可能需要联网下载。生成后可在 Mac 上播放，或用同一可信 Wi-Fi 下的手机扫码观看。此版本只有本地签名，未经 Apple 公证，首次打开可能被系统拦截。下方提供源码构建方法。
+
+Unzip, drag the app to Applications, open it and choose a year. Grant Photos access to generate your replay. Use geotagged photos with capture dates. iCloud originals may require a connection. No developer tools are needed for the download. This build is ad hoc signed and has no Apple notarization. macOS may block it. Source build instructions follow.
+
+### 年末小结 · Year in review
+
+点「年末小结」或播放到最后，查看城市、国家和地区、回放中的日期数，以及相邻站点的球面距离之和。可切换公里和英里。坐标经过取整，里程是估算值。每站以城市和国家代码去重，社区不单独计数。
+
+Open Year in review or play to the end. Distance sums great-circle arcs between rounded stop coordinates. Switch between km and miles. City names are counted once per country code. Days count distinct dates in the replay.
+
+### 可选手记 · Optional notes
+
+可用任意工具整理你愿意保留的对话片段，也可以自己写。在 Mac 本地回放的「年末小结」点「导入手记」，选择 UTF-8 JSON 文件。每个日期一条，中英文各不超过 180 字符，年份与回放一致。手记按日期列在末页，同日有照片时替换原配文。只在当前页面生效，刷新后清除，不随扫码分享。无需提供账号或完整聊天记录。
+
+Write your own notes or ask any assistant to summarize selected conversations. In the local file on Mac, choose **Year in review → Import notes**. Use one bilingual entry per date in the selected year, up to 180 characters per language. Notes appear on the final page and replace captions on matching dates. Reload to clear. Notes stay in the tab and are excluded from QR sharing.
+
+```json
+[
+  {
+    "date": "2026-04-12",
+    "zh": "上个月还在练习怎么开口。今天，居然是我先打的招呼。",
+    "en": "Last month I was rehearsing what to say. Today I said hello first."
+  }
+]
+```
+
+## 从源码构建
+
+需要 Mac、macOS 15 或更新版本、Python 3 和 Apple 命令行工具。缺少 Swift 编译器时可运行 `xcode-select --install`。首次构建需要这些工具。后续直接在个人的“应用程序”目录打开 My Life on Earth。
+
+1. 下载源码并解压。打开终端，进入项目文件夹，运行 `./Start.command`。也可在系统允许的情况下双击该文件。
+2. 选择年份和语言，点击生成并授权照片访问。限制访问时只能使用获准访问的照片。只处理含定位、拍摄日期的静态照片，iCloud 原片可能需要网络。
+3. 等待回放在浏览器中打开。点播放才会启动配乐，右上角可静音。打开系统的“减少动态效果”后会关闭云朵起伏。
+
+## Build from source
+
+On a Mac with macOS 15+, Python 3 and Xcode Command Line Tools, run `./Start.command`. The script builds a locally signed app under `~/Applications`, replacing an earlier build of the same name. Select a year, grant Photos access and generate. The photo library remains unchanged. Run the script again after editing. The optional iOS Swift Playgrounds project is populated by the build. It needs Xcode and signing and has not been device-tested.
+
+## Personalize
+
+- `assets/companions.png` is a transparent 2 × 2 sheet. Top row is greeting and food. Bottom row is sightseeing and night. Keep the same grid when replacing it.
+- `assets/Cloud-Waltz.mp3` loops during playback. Replace with a recording you can distribute.
+- `earth.html` holds the globe, motion, titles, controls and bilingual storytelling. Edit the opening styles and the notes function here.
+- `Render.swift` picks a pose and short bilingual note per group using on-device Vision labels. No remote caption API is required.
+- `Import.swift`, `Orientation.swift` and `Privacy.swift` handle grouping, image orientation, ranking, near-duplicate removal and conservative filtering. Rebuilding can trigger a fresh Photos permission prompt.
+
+## 隐私与限制 · Privacy
+
+分享前请检查内容。生成的 HTML 内嵌照片、位置和日期，保存在本机 `~/Library/Application Support/My Life on Earth/`。不要上传 HTML 到 Git 或公开网站。自动过滤可能漏掉敏感图，也会排除普通照片。扫码分享默认关闭，开启后同一网络里持链接者可通过 HTTP 访问当年回放，10 分钟后停止服务。仅在可信网络使用。地点根据附近的地名和时区估算，部分地点为街区。
+
+Keep generated HTML private. It embeds personal photos, times and approximate locations. Automated screening can miss sensitive images. Optional QR sharing serves a private replay over plain HTTP for ten minutes to anyone with the link on a reachable network. Use trusted networks only. City labels are nearest-place estimates. No personal library or replay is included in this repository.
+
+## Credits
+
+Three.js r160 (MIT, see work/LICENSE). [GeoNames cities15000](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted for local coordinates, time zones and bilingual names. [Natural Earth](https://www.naturalearthdata.com/) public-domain 1:50m land polygons rasterized for the globe. Ma Shan Zheng (subset) and Caveat under SIL OFL, see work/kai-license and work/caveat-license. Companion art generated with OpenAI Image using personal plush references. Original instrumental generated with OpenAI Sound.
+
+### Photo selection and privacy
+
+The privacy check in `Privacy.swift` is independent of aesthetic scores. It rejects sensitive text, detected codes and document-like layouts. A face, sign or rectangular shape alone does not disqualify a photo. Similar photos within a stop are compared using Vision feature prints. To exclude a specific private example locally, place a copy in `~/Library/Application Support/My Life on Earth/Local exclusions/` and generate again. The app checks visual similarity against that folder. This is an extra safeguard, not a guarantee. Only the local user sees that directory.
+
+### City labels
+
+The offline index links scheduled airports to nearby named municipalities using [OurAirports](https://ourairports.com/data/) and GeoNames. Outside airports, the resolver excludes neighborhood records and uses administrative codes, distance and population to estimate a city. Up to eleven photos spaced through each visit vote for the displayed city. This is a travel label, not a municipal boundary lookup. A visit spanning multiple cities still gets one label.
+
+The index is bundled. To rebuild it, run `python3 tools/city_index.py` before building. To check the resolver, run `swiftc Import.swift Render.swift Privacy.swift Orientation.swift tools/CityTests.swift -o work/city-tests && work/city-tests`.
+
+Neighborhood estimates use a separate GeoNames cities500 index. For each local date, a majority of up to 21 evenly sampled photo positions must agree on a nearby area within 1.8 km. The location label describes the day, not an exact address. Airport matches take precedence. A language without an available area name falls back to city and country. The HTML now contains more specific location labels, so keep it private unless you intend to share them.
