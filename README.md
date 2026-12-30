@@ -2,7 +2,7 @@
 
 A personal photo yearbook on a watercolor globe. Choose a year, then follow two bears and a rabbit through the places in your Photos library.
 
-**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/f44131aa9013df20180863a1087e183323d2ecb4/downloads/My-Life-on-Earth-Mac.zip)** · v1.1.0 · macOS 15+ · Apple silicon & Intel
+**[下载 Mac 版 · Download for Mac](https://raw.githubusercontent.com/ruomengd/my-life-on-earth/249069e92a9e581417e8e7942284c4690b367314/downloads/My-Life-on-Earth-Mac.zip)** · v1.2.0 · macOS 15+ · Apple silicon & Intel
 
 解压后把应用拖到「应用程序」，打开后选择年份，授权访问照片并生成。无需安装开发工具。需要含日期和定位的照片，iCloud 原片可能需要联网下载。生成后可在 Mac 上播放，或用同一可信 Wi-Fi 下的手机扫码观看。此版本只有本地签名，未经 Apple 公证，首次打开可能被系统拦截。下方提供源码构建方法。
 
@@ -11,6 +11,18 @@ Unzip, drag the app to Applications, open it and choose a year. Grant Photos acc
 已有旧版回放时，请用新应用重新生成，先备份需要保留的同年 HTML。安装包仅含应用与通用素材。个人照片、聊天导出包和生成的回放请保存在仓库之外。
 
 Back up any replay you want to keep, then regenerate your year with the updated app. Existing HTML files do not update automatically. Keep your own exports outside this repository.
+
+### 一封私人年末信 · One private letter
+
+[年度回放规范 · Annual workflow](YEARBOOK.md) covers photo selection, conversation matching, writing, names, privacy and exports.
+
+在本机打开回放，进入「年末小结 → 导入年末信」，选择 UTF-8 TXT。年末页只展示一封信。可另存文字或单独导出无声信件视频。普通旅行视频和海报不会带信。隐藏手记也会隐藏信件入口。导入仅对当前标签页生效。私有 HTML 副本内嵌信件，隐藏不等于删除，请不要发送此文件。
+
+In a local replay, open **Year in review → Import letter** and select a UTF-8 text file. Save the text or export a separate silent letter video. The travel video never includes the letter. Imported letters last until reload. A private HTML copy created with the optional tools embeds the letter, even when hidden. Never share that file.
+
+Mac 应用不会自行登录或操作 ChatGPT。需要生成信件时，可让已授权的浏览器助手按规范使用本机模板和指定称呼。也可以直接使用任意来源的成稿。生成旅行回放不需要 ChatGPT。
+
+A browser-capable assistant with your permission can follow the workflow to request a letter using your local prompt and preferred spelling. The app itself does not sign in to ChatGPT or require an account. You can also bring a finished letter from any source.
 
 ### 保存与分享 · Save & share
 
@@ -22,9 +34,9 @@ Choose **Save & share** to save a 1080 × 1440 PNG with aggregate statistics and
 
 ### 年末小结 · Year in review
 
-「最忙的行李箱」按各月入选照片涉及的不同城市数统计，并列时海报显示最早月份。「相机先吃」统计识别出食物、餐具或饮品场景的日期数。夜景与餐饮同一天只表示两种画面都出现过。绕地球圈数按约 40,030 公里一圈换算。
+「最忙的行李箱」按各月入选照片涉及的不同城市数统计，并列时海报列出月份或并列月数。「相机先吃」统计识别出食物、餐具或饮品场景的日期数。夜景与餐饮同一天只表示两种画面都出现过。绕地球圈数按约 40,030 公里一圈换算。
 
-The busiest month counts distinct cities with selected photos, with ties going to the earliest month on the poster. Food days count dates with food, tableware or drink scenes. Scene labels are estimates. One lap represents about 40,030 km.
+The busiest month counts distinct cities with selected photos, including ties. Food days count dates with food, tableware or drink scenes. Scene labels are estimates. One lap represents about 40,030 km.
 
 
 点「年末小结」或播放到最后，查看城市、国家和地区、回放中的日期数，以及相邻站点的球面距离之和。可切换公里和英里。坐标经过取整，里程是估算值。每站以城市和国家代码去重，社区不单独计数。
