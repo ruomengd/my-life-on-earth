@@ -8,11 +8,11 @@ Unzip the **full project** or run the command below. Open the repository root in
 git clone https://github.com/ruomengd/my-life-on-earth.git
 ```
 
-For photos only, ask the agent to run the Skill with Apple Photos and skip conversation access and the letter. Use dated, geotagged photos. If the bundled build is blocked, see [Build locally](#build-locally).
+Start with the short request below. Follow the Skill's first-run choices before accessing chats. A CLI login does not select a browser account. Use dated, geotagged photos. If the bundled build is blocked, see [Build locally](#build-locally).
 
-For memories and a letter, copy this into your agent and change the year or assistant name as needed.
+> $my-life-on-earth Make my 2026 yearbook.
 
-> $my-life-on-earth Make my private 2026 yearbook from Apple Photos. I authorize one prompt in my signed-in ChatGPT account with the selected photo dates. Use my available conversation history and memories for short bilingual reflections and one year-end letter. Include the photo statistics and export a landscape video. Keep everything local. Do not publish.
+The default deliverables are the private replay and a landscape recording without private notes. Use the moving globe recorder below. Respect requests for HTML only or for a private recording.
 
 If your agent does not discover the Skill, tell it to read [SKILL.md](../.agents/skills/my-life-on-earth/SKILL.md). Handle permission dialogs and sign-in yourself. Never paste passwords, cookies or tokens into the agent.
 

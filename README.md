@@ -12,21 +12,21 @@ Pick a year from Apple Photos. A watercolor globe turns from city to city, and y
 
 **[Download the full project for your agent](https://github.com/ruomengd/my-life-on-earth/archive/refs/heads/main.zip)**
 
-Unzip the project on a Mac running macOS 15 or later. Open the folder in your agent and send the prompt below. Allow Photos access when asked. Sign in to your chat account only if you want memories and a letter.
+Unzip on a Mac running macOS 15 or later. Open the folder in your agent and ask it this.
 
-> Make my 2026 yearbook from Apple Photos. Send the selected dates once to my signed-in ChatGPT account for memories and a year-end letter based on past chats. Write a note for each photo group. Save an interactive replay with annual stats and a landscape video with private notes locally. Do not publish anything.
+> Make my 2026 yearbook.
 
-Change the year or choose another assistant that can consult its chat history. For a photo-only replay with annual stats, tell your agent to skip chats and the letter.
+On first run, choose **ChatGPT, another AI assistant or photos only**, then allow Photos access. For memories and a letter, your agent guides you through browser sign-in and confirms the account and date count before sending. Without browser control you can still make the photo version.
 
-**Start from Terminal with Codex CLI**　With Git and Codex CLI installed on your Mac, paste this block in the folder where you want the project. Change 2026 to your year first.
+**From Terminal**　With Git and Codex CLI installed, paste this block. Change the year as needed.
 
 ```sh
 git clone https://github.com/ruomengd/my-life-on-earth.git &&
 cd my-life-on-earth &&
-codex '$my-life-on-earth Make my 2026 yearbook from Apple Photos. Send the selected dates once to my signed-in ChatGPT account for memories and a year-end letter based on past chats. Write a note for each photo group. Save an interactive replay with annual stats and a landscape video with private notes locally. Do not publish anything.'
+codex '$my-life-on-earth Make my 2026 yearbook.'
 ```
 
-Already have the project? Run just the last line from its root. Follow the permission and sign-in prompts. Memories and the letter require browser control and authorized chat access. Without them, the agent can still make the photo replay.
+Already have the project? Run the last line in its root folder. The replay and landscape video are saved locally. Private text stays in the interactive version by default.
 
 ## Two ways to remember a day
 
