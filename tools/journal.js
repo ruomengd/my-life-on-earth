@@ -38,7 +38,8 @@ async function* conversationFiles(file){
   yield JSON.parse(await new Blob(chunks).text());
  }
 }
-async function monthlyNotes(file,year){
+async function monthlyNotes(file,year,report){
+ const summary={days:{},chats:0,messages:0},seen=new Set();
  const themes=[
   [/我(?:有点|很|真的|特别|好)?(?:担心|紧张|害怕)|i(?:'m| am) (?:worried|nervous|scared)/i,'有些事，得先给自己打打气。','A little pep talk before the next step.'],
   [/我(?:终于|总算)|i finally/i,'这页里，最喜欢的词是「终于」。','My favorite word on this page was “finally.”'],
@@ -58,11 +59,16 @@ async function monthlyNotes(file,year){
     nodes=[];const seen=new Set();
     for(let id=chat.current_node;id&&map[id]&&!seen.has(id);id=map[id].parent){seen.add(id);nodes.push(map[id])}
    }
+   let counted=false;
    for(const {message:m} of nodes){
     if(m?.author?.role!=='user'||m.metadata?.is_visually_hidden_from_conversation||typeof m.create_time!=='number'||!Array.isArray(m.content?.parts))continue;
     const d=new Date(m.create_time*1000);
     if(d.getFullYear()!==Number(year))continue;
     const key=[year,String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    if(m.id&&seen.has(m.id))continue;
+    if(m.id)seen.add(m.id);
+    if(!counted){summary.chats++;counted=true}
+    summary.messages++;summary.days[key]=(summary.days[key]||0)+1;
     const words=m.content.parts.filter(v=>typeof v==='string').join(' ').trim();
     if(!words||words.length>1200||/https?:|@|身份证|护照|密码|passport|password|\d{7}/i.test(words))continue;
     const month=key.slice(0,7);
@@ -80,5 +86,5 @@ async function monthlyNotes(file,year){
   const date=[...(best.size?best:entry.days)].sort()[0];
   out.set(date,best.size?themes[entry.hits.indexOf(best)].slice(1):['这个月，有 '+n+' 天在这里留下了字。','I wrote here on '+n+(n===1?' day.':' days.')]);
  }
- return out;
+ report?.(summary);return out;
 }

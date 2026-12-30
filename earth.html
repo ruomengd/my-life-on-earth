@@ -116,6 +116,22 @@ aside>br{display:none}
 #letterBox article{font:19px/1.85 Georgia,"Songti SC",serif;white-space:pre-wrap;overflow-wrap:anywhere}
 #letterBox button,#letterBox a{background:#31546c;color:white;border-radius:15px;font:14px system-ui;padding:8px 13px;margin:3px}
 #letterBox p{color:#945132}
+#finale{width:min(630px,88vw);max-height:73vh;top:45%;padding:22px;transform:translate(-50%,-50%) rotate(-.5deg);scrollbar-width:thin}
+#finale>div{grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0;padding:10px 0}
+#finale>div b{font-size:clamp(19px,3vw,32px)}
+#finale .bookTabs{position:sticky;display:flex;top:-22px;margin:14px 0 4px;justify-content:space-around;padding:6px 0;background:#fff1d6;z-index:2;pointer-events:auto;letter-spacing:normal}
+#finale .bookTabs button,#finale>button{font:500 15px system-ui;border-radius:16px;margin:4px 2px;padding:6px 13px}
+#finale .bookTabs button[aria-pressed=true]{background:#2f5866;color:#fff7de;border-color:#2f5866}
+#finale .byMonth{display:flex;list-style:none;margin:8px 0;padding:0;justify-content:space-around;align-items:end}
+#finale .byMonth button{padding:1px 0;border:none;width:clamp(18px,4vw,36px)}
+#finale .byMonth i{display:block;width:65%;border-radius:7px 7px 2px 2px;margin:auto;background:#75a4a2}
+#finale .byMonth [aria-pressed=true] i{background:#c26441}
+#finale .insight article{position:relative;padding:11px 48px 11px 14px;border-left:3px solid #dbab71}
+#finale .insight article b{font:600 16px/1.4 system-ui}
+#finale .insight article button{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin:0;border-radius:50%;padding:2px 8px}
+#finale .insight article span{font:18px/1.4 Georgia,"Kaiti SC",serif}
+#finale>strong{font-size:1.18em}
+@media(max-width:720px){#finale{top:48%;max-height:60vh;padding:13px;width:94vw}#finale .bookTabs{top:-13px}#finale .bookTabs button,#finale>button{padding:5px 9px;font-size:13px}#finale>div small{font-size:11px}#finale .insight article span{font-size:16px}}
 </style>
 <!-- LICENSE_TEXT
 Coastlines: Natural Earth, 1:50m land. -->
@@ -233,12 +249,15 @@ chatPicker.type='file';chatPicker.accept='.zip,.json';
 chatPicker.onchange=async()=>{
  const file=chatPicker.files[0];if(!file)return;
  readingChats=true;badFile=chatFailed=false;update();
- try{reflections=await monthlyNotes(file,'__YEAR__');monthlyMode=true}catch{chatFailed=true}
+ try{reflections=await monthlyNotes(file,'__YEAR__',value=>{yearLinks=value;insightCache=null;chapter=3});monthlyMode=true}catch{chatFailed=true}
  finally{readingChats=false;chatPicker.value='';update()}
 };
+const initialLinks=/*CHAT_STATS*/null;let yearLinks=initialLinks;
+const pageNotes=/*PAGE_NOTES*/{};
+// INSIGHT_MODULE
 function showYear(){
  facts??=yearFacts(rows,album,pts);
- const {km,leg,days,cities,countries,frequent}=facts;
+ const {km,leg,days,cities,countries}=facts;
  const number=n=>Math.round(n).toLocaleString(zh?'zh-CN':'en-US');
  card.replaceChildren();
  function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
@@ -248,34 +267,19 @@ function showYear(){
  [km*(miles?0.621371192:1),cities,countries,days].forEach((v,i)=>{
   const box=add(grid,'span','');add(box,'b',number(v));add(box,'small',labels[i]);
  });
- add(card,'button',zh?'保存与分享':'Save & share').onclick=openShare;add(card,'br','');
- const {spread,meals,nights,combo}=facts;
- const peak=Math.max(...spread);
- const monthName=m=>zh?(m+1)+'月':new Date(2024,m,1).toLocaleString('en',{month:'long'});
- function slip(head,body){
-  const el=add(card,'article','');add(el,'b',head);add(el,'span',body)
+ add(card,'button',zh?'保存与分享':'Save & share').onclick=openShare;letterEntry(add);
+ drawInsights(add);
+ if(chapter===1&&leg){
+  const hop=add(card,'article','');add(hop,'b',zh?'最长的一段':'Longest hop');
+  add(hop,'span',placeName(leg-1)+' → '+placeName(leg)+' · ≈ '+number(6371.0088*pts[leg-1].angleTo(pts[leg])*(miles?0.621371192:1))+(miles?(zh?' 英里':' mi'):(zh?' 公里':' km')))
  }
- if(peak){
-  const tops=spread.flatMap((v,i)=>v===peak?[monthName(i)]:[]);
-  slip(zh?'✦ 最忙的行李箱':'✦ Busiest suitcase',zh?tops.join('、')+(tops.length>1?'，每月':'')+'拍到了 '+peak+' 座城市。':tops.join(', ')+' · '+peak+(peak===1?' city':' cities')+(tops.length>1?' each.':'.'));
-  const plot=add(card,'ol','');plot.className='months';
-  spread.forEach((n,m)=>{
-   const bin=add(plot,'li','');bin.title=monthName(m)+' · '+n;
-   const bar=add(bin,'i','');bar.style.height=(3+36*n/peak)+'px';if(n===peak)bar.style.background='#bd5b39';
-   add(bin,'small',String(m+1))
-  })
- }
- if(meals)slip(zh?'✦ 相机先吃':'✦ Camera eats first',zh?'有 '+meals+' 天拍到了吃喝。'+(combo?'其中 '+combo+' 天，连夜色也一起打包了。':''):'Food and drinks on '+meals+' days.'+(combo?' Night views made the album on '+combo+' of them, too.':''));
- if(leg)slip(zh?'✦ 地球上最长的一笔':'✦ Longest hop',placeName(leg-1)+' → '+placeName(leg)+' · ≈ '+number(6371.0088*pts[leg-1].angleTo(pts[leg])*(miles?0.621371192:1))+(miles?(zh?' 英里':' mi'):(zh?' 公里':' km')));
- if(frequent.count>1)slip(zh?'✦ 又见面啦':'✦ Back again',zh?placeName(frequent.i)+'在路线里出现了 '+frequent.count+' 次。':placeName(frequent.i)+' turned up '+frequent.count+' times.');
  add(card,'button',zh?(miles?'换成公里':'换成英里'):(miles?'Show km':'Show miles')).onclick=()=>{miles=!miles;showYear()};
- letterEntry(add);
  if(location.protocol==='file:'){
   if(readingChats){add(card,'small',zh?'正在本机整理…':'Reading locally…');return}
   if(!reflections.size)add(card,'button',zh?'从 ChatGPT 导出包生成':'Use ChatGPT export').onclick=()=>chatPicker.click();
   if(chatFailed)add(card,'small',zh?'没有找到当年可用的对话。请检查年份、文件格式和大小。':'No usable chats. Check year, file format and size.');
   add(card,'button',reflections.size?(zh?'移除手记':'Clear notes'):(zh?'导入手记':'Import notes')).onclick=()=>{
-   if(reflections.size){reflections.clear();monthlyMode=false;badFile=false;update()}else {chatFailed=false;notePicker.click()}
+   if(reflections.size){reflections.clear();yearLinks=initialLinks;insightCache=null;chapter=0;monthlyMode=false;badFile=false;update()}else {chatFailed=false;notePicker.click()}
   };
   if(badFile)add(card,'strong',zh?'请选择 __YEAR__ 年的双语手记 JSON 文件。':'Choose a bilingual notes JSON file for __YEAR__.');
   if(privateVisible)for(const [key,pair] of reflections){
@@ -495,6 +499,7 @@ function shareLabels(){
 }
 function privateLine(i,j){
  if(builtInDiary)return notes[i][j][zh?0:1];
+ if(pageNotes[i+':'+j])return pageNotes[i+':'+j][zh?0:1];
  const date=new Date(jan+dayNo(album[i][j][0])*86400000).toISOString().slice(0,10);
  const exact=reflections.get(date);
  if(exact)return exact[zh?0:1];
@@ -510,7 +515,7 @@ function privateLine(i,j){
 }
 function playbackLine(i,j){
  const lineText=privateVisible?privateLine(i,j):'';
- return lineText||(builtInDiary?'':notes[i][j][zh?0:1])
+ return lineText||((builtInDiary||pageNotes[i+':'+j])?'':notes[i][j][zh?0:1])
 }
 function getArt(){
  const img=new Image();

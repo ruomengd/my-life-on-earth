@@ -1,6 +1,6 @@
 import Vision
 import Foundation
-func render(_ year:Int,_ data:[[Double]],_ folder:URL,_ progress:(String)->Void)throws->URL{
+func render(_ year:Int,_ data:[[Double]],_ folder:URL,outputDirectory:URL=root,_ progress:(String)->Void)throws->URL{
  var groups=[[[Double]]]()
  for row in data {
  let r=groups.last?.first ?? row
@@ -58,8 +58,8 @@ func render(_ year:Int,_ data:[[Double]],_ folder:URL,_ progress:(String)->Void)
  func json(_ value:Any)throws->String {String(decoding:try JSONSerialization.data(withJSONObject:value,options:.withoutEscapingSlashes),as:UTF8.self).replacingOccurrences(of:"<",with:"\\u003c")}
  let template=try String(contentsOf:resources.appendingPathComponent("template.html"),encoding:.utf8)
  let html=try template.replacingOccurrences(of:"__YEAR__",with:String(year)).replacingOccurrences(of:"POINTS_DATA",with:json(rows)).replacingOccurrences(of:"PHOTO_DATA",with:json(album))
- try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true)
- let output=root.appendingPathComponent("My Life on Earth \(year).html")
+ try FileManager.default.createDirectory(at:outputDirectory,withIntermediateDirectories:true)
+ let output=outputDirectory.appendingPathComponent("My Life on Earth \(year).html")
  try html.write(to:output,atomically:true,encoding:.utf8)
  return output
 }

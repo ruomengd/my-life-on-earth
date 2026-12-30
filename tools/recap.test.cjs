@@ -11,7 +11,7 @@ const facts=extract('yearFacts','const card=')
 const data=facts(['A','B','A'].map(name=>[0,0,0,0,name,name,'JP']),[[['Jan 01']],[['Jan 01']],[['Feb 29']]],Array(3).fill({angleTo:()=>Math.PI/2}))
 assert.deepEqual([Math.round(data.km),data.cities,data.countries,data.days,data.frequent.count],[20015,2,1,2,2])
 const lookup=new Function('monthlyMode','zh','reflections',`
- const builtInDiary=false, jan=Date.UTC(2024,0,1),dayNo=d=>d
+ const pageNotes={},builtInDiary=false, jan=Date.UTC(2024,0,1),dayNo=d=>d
  const album=[[[0],[1],[31]]]
  ${s.slice(s.indexOf('function privateLine'),s.indexOf('function playbackLine'))}
  return [0,1,2].map(j=>privateLine(0,j))

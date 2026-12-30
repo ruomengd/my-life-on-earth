@@ -133,7 +133,7 @@ func areaLabel(_ rows:[[Double]],city:Place)->[String] {
  }
  return votes.first(where:{$0.value*2>n})?.key ?? ["",""]
 }
-func generate(_ year:Int,_ progress:(String)->Void) throws -> URL {
+func generate(_ year:Int,outputDirectory:URL=root,_ progress:(String)->Void) throws -> URL {
  let dir=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
  defer {try? FileManager.default.removeItem(at:dir)}
  var cal=Calendar(identifier:.gregorian)
@@ -283,7 +283,7 @@ func generate(_ year:Int,_ progress:(String)->Void) throws -> URL {
  try lines.joined(separator:"\n").write(to:log,atomically:true,encoding:.utf8)
  }
  }
-return try render(year,data,folder,progress)
+return try render(year,data,folder,outputDirectory:outputDirectory,progress)
 }
 enum Failure:Error {case empty}
 func subject(_ req:VNClassifyImageRequest,_ faces:VNDetectFaceLandmarksRequest)->(String,Float){

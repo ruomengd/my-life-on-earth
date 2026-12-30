@@ -20,3 +20,8 @@ Earth.swiftpm/Privacy.swift
 work/airports.csv
 work/city-tests
 work/Earth-*
+__pycache__/
+*.pyc
+*.txt
+*.webm
+*.mp4

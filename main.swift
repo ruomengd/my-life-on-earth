@@ -32,6 +32,28 @@ class Controller:NSObject,NSApplicationDelegate{
  lazy var share=NSButton(title:"手机扫码看",target:self,action:#selector(toggle))
  func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool{true}
  func applicationDidFinishLaunching(_ note:Notification){
+ if let idx=CommandLine.arguments.firstIndex(of:"--yearbook"){
+  let args=Array(CommandLine.arguments.dropFirst(idx+1))
+  guard args.count==2,let y=Int(args[0]),(1900...Calendar(identifier:.gregorian).component(.year,from:Date())).contains(y),let run=UUID(uuidString:args[1]) else{NSApp.terminate(nil);return}
+  let dir=root.appendingPathComponent("Runs").appendingPathComponent(run.uuidString)
+  guard FileManager.default.fileExists(atPath:dir.appendingPathComponent("pending").path) else{NSApp.terminate(nil);return}
+  func report(_ outcome:String){
+   try? outcome.write(to:dir.appendingPathComponent("status"),atomically:true,encoding:.utf8)
+   DispatchQueue.main.async{NSApp.terminate(nil)}
+  }
+  PHPhotoLibrary.requestAuthorization(for:.readWrite){ status in
+   guard status == .authorized || status == .limited else{report("denied");return}
+   DispatchQueue.global(qos:.userInitiated).async{
+    do{
+     _=try generate(y,outputDirectory:dir){msg in
+      try? msg.write(to:dir.appendingPathComponent("progress"),atomically:true,encoding:.utf8)
+     }
+     report(status == .limited ? "limited":"complete")
+    }catch Failure.empty{report("empty")}catch{report("failed")}
+   }
+  }
+  return
+ }
  win.title="My Life on Earth";win.isReleasedWhenClosed=false;win.center()
  stack.orientation = .vertical;stack.alignment = .centerX;stack.spacing=15
  stack.frame=NSRect(x:20,y:10,width:500,height:545)
