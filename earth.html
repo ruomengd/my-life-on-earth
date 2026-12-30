@@ -189,6 +189,16 @@ notePicker.onchange=async()=>{
  }catch{badFile=true}
  notePicker.value='';update();
 };
+// JOURNAL_CODE
+let readingChats=false,chatFailed=false;
+const chatPicker=document.createElement('input');
+chatPicker.type='file';chatPicker.accept='.zip,.json';
+chatPicker.onchange=async()=>{
+ const file=chatPicker.files[0];if(!file)return;
+ readingChats=true;badFile=chatFailed=false;update();
+ try{reflections=await monthlyNotes(file,'__YEAR__')}catch{chatFailed=true}
+ finally{readingChats=false;chatPicker.value='';update()}
+};
 function showYear(){
  facts??=yearFacts(rows,album,pts);
  const {km,leg,days,cities,countries,frequent}=facts;
@@ -208,8 +218,11 @@ function showYear(){
  add(card,'br','');
  add(card,'button',zh?(miles?'换成公里':'换成英里'):(miles?'Show km':'Show miles')).onclick=()=>{miles=!miles;showYear()};
  if(location.protocol==='file:'){
+  if(readingChats){add(card,'small',zh?'正在本机整理…':'Reading locally…');return}
+  if(!reflections.size)add(card,'button',zh?'从 ChatGPT 导出包生成':'Use ChatGPT export').onclick=()=>chatPicker.click();
+  if(chatFailed)add(card,'small',zh?'没有找到当年可用的对话。请检查年份、文件格式和大小。':'No usable chats. Check year, file format and size.');
   add(card,'button',reflections.size?(zh?'移除手记':'Clear notes'):(zh?'导入手记':'Import notes')).onclick=()=>{
-   if(reflections.size){reflections.clear();badFile=false;update()}else notePicker.click();
+   if(reflections.size){reflections.clear();badFile=false;update()}else {chatFailed=false;notePicker.click()}
   };
   if(badFile)add(card,'strong',zh?'请选择 __YEAR__ 年的双语手记 JSON 文件。':'Choose a bilingual notes JSON file for __YEAR__.');
   for(const [key,pair] of reflections){

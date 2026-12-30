@@ -2,7 +2,7 @@
 
 A personal photo yearbook on a watercolor globe. Choose a year, then follow two bears and a rabbit through the places in your Photos library.
 
-**[下载 Mac 版 · Download for Mac](https://github.com/ruomengd/my-life-on-earth/raw/refs/heads/main/downloads/My-Life-on-Earth-Mac.zip)** · v1.0.0 · macOS 15+ · Apple silicon & Intel
+**[下载 Mac 版 · Download for Mac](https://github.com/ruomengd/my-life-on-earth/raw/refs/heads/main/downloads/My-Life-on-Earth-Mac.zip)** · v1.0.1 · macOS 15+ · Apple silicon & Intel
 
 解压后把应用拖到「应用程序」，打开后选择年份，授权访问照片并生成。无需安装开发工具。需要含日期和定位的照片，iCloud 原片可能需要联网下载。生成后可在 Mac 上播放，或用同一可信 Wi-Fi 下的手机扫码观看。此版本只有本地签名，未经 Apple 公证，首次打开可能被系统拦截。下方提供源码构建方法。
 
@@ -13,6 +13,16 @@ Unzip, drag the app to Applications, open it and choose a year. Grant Photos acc
 点「年末小结」或播放到最后，查看城市、国家和地区、回放中的日期数，以及相邻站点的球面距离之和。可切换公里和英里。坐标经过取整，里程是估算值。每站以城市和国家代码去重，社区不单独计数。
 
 Open Year in review or play to the end. Distance sums great-circle arcs between rounded stop coordinates. Switch between km and miles. City names are counted once per country code. Days count distinct dates in the replay.
+
+### 从 ChatGPT 一键整理 · ChatGPT export
+
+在任意个人账号中[申请导出数据](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data)，把 ZIP 保存在项目目录之外。用 Mac 打开新生成的本地回放，点 **年末小结 → 从 ChatGPT 导出包生成**，选择 ZIP 或 conversations.json。无需解压、登录或提供密钥。
+
+每月最多一条双语手记。程序按 Mac 本地日期筛选当年用户发言，优先当前对话分支，按主题出现的天数选取模板，标在该主题第一次出现的日期。没有匹配时只统计有可用发言的天数。结果可能误读上下文，可随时移除。不会把原话写入回放。
+
+[Export ChatGPT data](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data) and store the ZIP outside this project. In a new local replay, choose **Year in review → Use ChatGPT export** and select the ZIP or conversations.json. Processing stays in the browser tab. A keyword heuristic counts distinct days per theme in eligible user messages and picks one bilingual template per month. Dates use the Mac time zone. Review before showing anyone.
+
+Use a modern browser with DecompressionStream. Archives can contain conversations.json or numbered chunks, stored or deflated, up to 128 MiB per JSON and 512 MiB total. ZIP64 and encrypted archives are unsupported. Test with Node 23+ and Python 3 using `node tools/journal.test.cjs` and `node tools/recap.test.cjs`.
 
 ### 可选手记 · Optional notes
 
